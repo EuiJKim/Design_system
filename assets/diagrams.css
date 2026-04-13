@@ -1,0 +1,363 @@
+/* ══════════════════════════════════════════════
+   CSS-Only Diagrams for 13 Methodologies
+   Used in both card mini-diagrams and detail pages
+   ══════════════════════════════════════════════ */
+
+/* ── Atomic Design: Concentric circles ── */
+.diagram-atomic {
+  position: relative;
+  width: 140px; height: 140px;
+}
+.diagram-atomic__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--method-accent, #E74C3C);
+  display: flex; align-items: center; justify-content: center;
+}
+.diagram-atomic__ring--5 { inset: 0; opacity: 0.2; }
+.diagram-atomic__ring--4 { inset: 12%; opacity: 0.35; }
+.diagram-atomic__ring--3 { inset: 24%; opacity: 0.5; }
+.diagram-atomic__ring--2 { inset: 36%; opacity: 0.7; }
+.diagram-atomic__ring--1 {
+  inset: 48%;
+  background: var(--method-accent, #E74C3C);
+  opacity: 1;
+}
+.diagram-atomic:hover .diagram-atomic__ring {
+  animation: atomPulse 1.5s ease-in-out infinite;
+}
+.diagram-atomic:hover .diagram-atomic__ring--2 { animation-delay: 0.1s; }
+.diagram-atomic:hover .diagram-atomic__ring--3 { animation-delay: 0.2s; }
+.diagram-atomic:hover .diagram-atomic__ring--4 { animation-delay: 0.3s; }
+.diagram-atomic:hover .diagram-atomic__ring--5 { animation-delay: 0.4s; }
+@keyframes atomPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ── BEM: Three connected blocks ── */
+.diagram-bem {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.diagram-bem__block {
+  border: 2px solid var(--method-accent, #3498DB);
+  border-radius: 8px;
+  padding: 8px;
+  min-width: 60px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-mono, monospace);
+  color: var(--method-accent, #3498DB);
+}
+.diagram-bem__element {
+  margin-top: 6px;
+  padding: 4px 6px;
+  border: 1px dashed var(--method-accent, #3498DB);
+  border-radius: 4px;
+  font-size: 9px;
+  opacity: 0.7;
+}
+.diagram-bem__modifier {
+  margin-top: 4px;
+  padding: 4px 6px;
+  background: rgba(var(--method-accent-rgb, 52, 152, 219), 0.15);
+  border-radius: 4px;
+  font-size: 9px;
+  opacity: 0.5;
+}
+
+/* ── OOCSS: Two separated layers ── */
+.diagram-oocss {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 140px;
+}
+.diagram-oocss__layer {
+  height: 32px;
+  border: 2px solid var(--method-accent, #2ECC71);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--method-accent, #2ECC71);
+  position: relative;
+}
+.diagram-oocss__layer--skin {
+  background: rgba(var(--method-accent-rgb, 46, 204, 113), 0.1);
+}
+.diagram-oocss__separator {
+  height: 1px;
+  background: var(--method-accent, #2ECC71);
+  opacity: 0.3;
+  margin: 2px 0;
+}
+
+/* ── SMACSS: Five stacked bars ── */
+.diagram-smacss {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 140px;
+}
+.diagram-smacss__bar {
+  height: 24px;
+  border-radius: 6px;
+  display: flex; align-items: center;
+  padding-left: 10px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--method-accent, #9B59B6);
+  transition: transform 0.2s;
+}
+.diagram-smacss__bar:nth-child(1) { opacity: 1; }
+.diagram-smacss__bar:nth-child(2) { opacity: 0.85; }
+.diagram-smacss__bar:nth-child(3) { opacity: 0.7; }
+.diagram-smacss__bar:nth-child(4) { opacity: 0.55; }
+.diagram-smacss__bar:nth-child(5) { opacity: 0.4; }
+
+/* ── ITCSS: Inverted triangle ── */
+.diagram-itcss {
+  position: relative;
+  width: 140px; height: 140px;
+}
+.diagram-itcss__triangle {
+  width: 100%; height: 100%;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.diagram-itcss__layer {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--method-accent, #E67E22);
+}
+.diagram-itcss__layer:nth-child(1) { opacity: 0.3; }
+.diagram-itcss__layer:nth-child(2) { opacity: 0.4; }
+.diagram-itcss__layer:nth-child(3) { opacity: 0.5; }
+.diagram-itcss__layer:nth-child(4) { opacity: 0.6; }
+.diagram-itcss__layer:nth-child(5) { opacity: 0.7; }
+.diagram-itcss__layer:nth-child(6) { opacity: 0.85; }
+.diagram-itcss__layer:nth-child(7) { opacity: 1; }
+
+/* ── Design Tokens: Three-tier funnel ── */
+.diagram-tokens {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.diagram-tokens__tier {
+  border: 2px solid var(--method-accent, #1ABC9C);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--method-accent, #1ABC9C);
+  text-align: center;
+  transition: all 0.3s;
+}
+.diagram-tokens__tier--primitive { width: 130px; opacity: 0.5; }
+.diagram-tokens__tier--semantic { width: 100px; opacity: 0.75; }
+.diagram-tokens__tier--component {
+  width: 70px;
+  background: rgba(var(--method-accent-rgb, 26, 188, 156), 0.15);
+}
+.diagram-tokens__arrow {
+  width: 2px; height: 8px;
+  background: var(--method-accent, #1ABC9C);
+  opacity: 0.4;
+}
+
+/* ── 7-1 SASS: Folder tree ── */
+.diagram-sass {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  color: var(--method-accent, #E91E63);
+}
+.diagram-sass__folder {
+  display: flex; align-items: center; gap: 4px;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+.diagram-sass__folder::before {
+  content: '📁';
+  font-size: 11px;
+}
+.diagram-sass__main {
+  margin-top: 4px;
+  padding: 3px 6px;
+  background: rgba(var(--method-accent-rgb, 233, 30, 99), 0.15);
+  border-radius: 4px;
+  font-weight: 600;
+}
+.diagram-sass__main::before {
+  content: '📄';
+  font-size: 11px;
+  margin-right: 4px;
+}
+
+/* ── Feature-Sliced: Horizontal layers with vertical cuts ── */
+.diagram-fsd {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 140px;
+}
+.diagram-fsd__layer {
+  height: 18px;
+  border-radius: 4px;
+  background: var(--method-accent, #00BCD4);
+  display: flex; align-items: center;
+  padding-left: 8px;
+  font-size: 8px;
+  font-weight: 600;
+  color: #fff;
+}
+.diagram-fsd__layer:nth-child(1) { opacity: 0.35; }
+.diagram-fsd__layer:nth-child(2) { opacity: 0.45; }
+.diagram-fsd__layer:nth-child(3) { opacity: 0.55; }
+.diagram-fsd__layer:nth-child(4) { opacity: 0.65; }
+.diagram-fsd__layer:nth-child(5) { opacity: 0.8; }
+.diagram-fsd__layer:nth-child(6) { opacity: 1; }
+
+/* ── Component-Driven: Bottom-up blocks ── */
+.diagram-cdd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.diagram-cdd__level {
+  display: flex;
+  gap: 4px;
+}
+.diagram-cdd__block {
+  border: 2px solid var(--method-accent, #FF9800);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--method-accent, #FF9800);
+}
+.diagram-cdd__block--filled {
+  background: rgba(var(--method-accent-rgb, 255, 152, 0), 0.15);
+}
+.diagram-cdd__connector {
+  width: 2px; height: 6px;
+  background: var(--method-accent, #FF9800);
+  opacity: 0.3;
+  margin: 0 auto;
+}
+
+/* ── Utility-First: Utility class pills ── */
+.diagram-utility {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 150px;
+  justify-content: center;
+}
+.diagram-utility__pill {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-family: var(--font-mono, monospace);
+  font-weight: 500;
+  background: rgba(var(--method-accent-rgb, 6, 182, 212), 0.12);
+  color: var(--method-accent, #06B6D4);
+  border: 1px solid rgba(var(--method-accent-rgb, 6, 182, 212), 0.25);
+}
+
+/* ── BPM/ABEM: BEM + custom property dots ── */
+.diagram-bpm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.diagram-bpm__block {
+  border: 2px solid var(--method-accent, #8B5CF6);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--method-accent, #8B5CF6);
+  position: relative;
+}
+.diagram-bpm__var {
+  display: flex; gap: 3px; justify-content: center;
+}
+.diagram-bpm__dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--method-accent, #8B5CF6);
+}
+.diagram-bpm__dot:nth-child(2) { opacity: 0.6; }
+.diagram-bpm__dot:nth-child(3) { opacity: 0.3; }
+
+/* ── Shape Up: Cycle boxes ── */
+.diagram-shapeup {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+}
+.diagram-shapeup__phase {
+  border: 2px solid var(--method-accent, #F59E0B);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--method-accent, #F59E0B);
+  text-align: center;
+}
+.diagram-shapeup__phase--active {
+  background: rgba(var(--method-accent-rgb, 245, 158, 11), 0.15);
+}
+.diagram-shapeup__arrow {
+  font-size: 12px;
+  color: var(--method-accent, #F59E0B);
+  opacity: 0.5;
+  align-self: center;
+}
+
+/* ── Domain-Driven: Bounded context boxes ── */
+.diagram-ddd {
+  display: flex;
+  gap: 6px;
+}
+.diagram-ddd__context {
+  border: 2px dashed var(--method-accent, #6366F1);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 55px;
+}
+.diagram-ddd__entity {
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(var(--method-accent-rgb, 99, 102, 241), 0.12);
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--method-accent, #6366F1);
+  text-align: center;
+}
+.diagram-ddd__context:nth-child(2) { opacity: 0.65; }
+
+/* ── Large diagram variants (for detail pages) ── */
+.diagram--large { transform: scale(1.8); transform-origin: center; }
+.diagram--detail { margin: 40px auto; }

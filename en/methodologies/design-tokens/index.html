@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Design Tokens — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #1ABC9C; --method-accent-rgb: 26, 188, 156; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS Methods</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/design-tokens/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">Organization</span>
+        <span class="detail-tag">W3C Standard</span>
+      </div>
+      <h1 class="detail-hero__title">Design Tokens</h1>
+      <p class="detail-hero__subtitle">Platform-agnostic design decisions stored as variables — the single source of truth between design and code.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Origin</span><span class="detail-stat__value">Salesforce / W3C</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Standard</span><span class="detail-stat__value">W3C Draft</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">Cross-platform</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">Moderate</span></div>
+      </div>
+    </section>
+
+    <!-- Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div class="layers-diagram" style="max-width: 460px;">
+        <div class="layers-diagram__item" style="opacity: 0.5;">
+          <span class="layers-diagram__num">1</span>
+          <span class="layers-diagram__label">Primitive Tokens</span>
+          <span class="layers-diagram__desc">#1ABC9C, 16px, 700</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity: 0.75;">
+          <span class="layers-diagram__num">2</span>
+          <span class="layers-diagram__label">Semantic Tokens</span>
+          <span class="layers-diagram__desc">color-primary, space-lg</span>
+        </div>
+        <div class="layers-diagram__item">
+          <span class="layers-diagram__num">3</span>
+          <span class="layers-diagram__label">Component Tokens</span>
+          <span class="layers-diagram__desc">btn-bg, card-radius</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p>Design Tokens are the smallest, indivisible pieces of a design system — the design decisions expressed as data. Colors, typography, spacing, border radii, shadows, and any other visual attribute can be captured as a token and used consistently across all platforms and tools.</p>
+        <p>The power lies in the three-tier hierarchy. <strong>Primitive tokens</strong> are raw values (<code>blue-500: #3498DB</code>). <strong>Semantic tokens</strong> assign meaning to primitives (<code>color-primary: {blue-500}</code>). <strong>Component tokens</strong> scope values to specific components (<code>button-bg: {color-primary}</code>). This layering means changing one primitive ripples correctly through the entire system.</p>
+        <p>The W3C Design Tokens Community Group is standardizing the format (DTCG), allowing tokens to be authored once and consumed by CSS, iOS, Android, and design tools like Figma — a true single source of truth.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo: Token Switching -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚡</span>Live Demo — Token Theming</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>Switch themes by changing tokens</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">Toggle Source</button>
+        </div>
+        <div class="live-demo__preview">
+          <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+            <button onclick="setThemeDemo('default')" style="padding: 8px 16px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font-family: inherit; font-size: 13px; cursor: pointer;">Default</button>
+            <button onclick="setThemeDemo('ocean')" style="padding: 8px 16px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font-family: inherit; font-size: 13px; cursor: pointer;">Ocean</button>
+            <button onclick="setThemeDemo('sunset')" style="padding: 8px 16px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font-family: inherit; font-size: 13px; cursor: pointer;">Sunset</button>
+          </div>
+          <div id="tokenDemo" style="--token-primary: #1ABC9C; --token-bg: #f0fdf9; --token-text: #064e3b; padding: 20px; border-radius: 12px; background: var(--token-bg); transition: all 0.3s;">
+            <h3 style="color: var(--token-primary); font-size: 18px; margin-bottom: 8px; transition: color 0.3s;">Themed Component</h3>
+            <p style="color: var(--token-text); font-size: 14px; margin-bottom: 12px; transition: color 0.3s;">Same HTML, different tokens — the visual changes entirely.</p>
+            <button style="padding: 8px 20px; background: var(--token-primary); color: #fff; border: none; border-radius: 6px; font-size: 13px; cursor: pointer; transition: background 0.3s;">Action</button>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">/* Primitive tokens */</span>
+<span class="code-sel">:root</span> {
+  <span class="code-kw">--teal-500</span>: <span class="code-val">#1ABC9C</span>;
+  <span class="code-kw">--blue-600</span>: <span class="code-val">#2563EB</span>;
+  <span class="code-kw">--orange-500</span>: <span class="code-val">#F97316</span>;
+}
+
+<span class="code-cm">/* Semantic tokens (theme: default) */</span>
+<span class="code-sel">[data-theme="default"]</span> {
+  <span class="code-kw">--color-primary</span>: <span class="code-val">var(--teal-500)</span>;
+  <span class="code-kw">--color-bg</span>: <span class="code-val">#f0fdf9</span>;
+}
+
+<span class="code-cm">/* Semantic tokens (theme: ocean) */</span>
+<span class="code-sel">[data-theme="ocean"]</span> {
+  <span class="code-kw">--color-primary</span>: <span class="code-val">var(--blue-600)</span>;
+  <span class="code-kw">--color-bg</span>: <span class="code-val">#eff6ff</span>;
+}
+
+<span class="code-cm">/* Component tokens */</span>
+<span class="code-sel">.btn</span> {
+  <span class="code-kw">background</span>: <span class="code-val">var(--color-primary)</span>;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pros/Cons -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">✓ Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Single source of truth across design tools and code</li>
+            <li>Theme switching becomes trivial — just swap token sets</li>
+            <li>Works across platforms (web, iOS, Android)</li>
+            <li>W3C standardization ensures long-term viability</li>
+            <li>Automates design-to-code handoff</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">✗ Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>Naming taxonomy takes effort to get right</li>
+            <li>Over-tokenizing can make the system rigid</li>
+            <li>Tooling setup (Style Dictionary, etc.) has a learning curve</li>
+            <li>W3C spec is still a draft — format may evolve</li>
+            <li>Small projects may not need the abstraction layer</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Multi-platform design systems where a single change needs to propagate everywhere. Essential when theming (dark mode, brand variants) is a core requirement. Works beautifully with CSS custom properties for web.</p>
+      </div>
+    </section>
+
+    <!-- Code -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">📝</span>Implementation</h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-css-tokens')">CSS Custom Properties</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-json')">JSON Format (DTCG)</button>
+        </div>
+        <pre class="code-block" id="code-css-tokens"><code><span class="code-cm">/* ── 1. Primitive Tokens ── */</span>
+<span class="code-sel">:root</span> {
+  <span class="code-kw">--color-teal-100</span>: <span class="code-val">#ccfbf1</span>;
+  <span class="code-kw">--color-teal-500</span>: <span class="code-val">#1ABC9C</span>;
+  <span class="code-kw">--color-teal-900</span>: <span class="code-val">#064e3b</span>;
+  <span class="code-kw">--space-4</span>: <span class="code-val">4px</span>;
+  <span class="code-kw">--space-8</span>: <span class="code-val">8px</span>;
+  <span class="code-kw">--space-16</span>: <span class="code-val">16px</span>;
+  <span class="code-kw">--radius-sm</span>: <span class="code-val">6px</span>;
+  <span class="code-kw">--radius-md</span>: <span class="code-val">12px</span>;
+}
+
+<span class="code-cm">/* ── 2. Semantic Tokens ── */</span>
+<span class="code-sel">:root</span> {
+  <span class="code-kw">--color-primary</span>: <span class="code-val">var(--color-teal-500)</span>;
+  <span class="code-kw">--color-bg-surface</span>: <span class="code-val">var(--color-teal-100)</span>;
+  <span class="code-kw">--color-text</span>: <span class="code-val">var(--color-teal-900)</span>;
+  <span class="code-kw">--space-component-gap</span>: <span class="code-val">var(--space-8)</span>;
+}
+
+<span class="code-cm">/* ── 3. Component Tokens ── */</span>
+<span class="code-sel">.btn</span> {
+  <span class="code-kw">--btn-bg</span>: <span class="code-val">var(--color-primary)</span>;
+  <span class="code-kw">--btn-padding</span>: <span class="code-val">var(--space-8) var(--space-16)</span>;
+  <span class="code-kw">--btn-radius</span>: <span class="code-val">var(--radius-sm)</span>;
+
+  <span class="code-kw">background</span>: <span class="code-val">var(--btn-bg)</span>;
+  <span class="code-kw">padding</span>: <span class="code-val">var(--btn-padding)</span>;
+  <span class="code-kw">border-radius</span>: <span class="code-val">var(--btn-radius)</span>;
+}</code></pre>
+        <pre class="code-block" id="code-json" hidden><code><span class="code-cm">// tokens.json (W3C DTCG format)</span>
+{
+  <span class="code-attr">"color"</span>: {
+    <span class="code-attr">"teal"</span>: {
+      <span class="code-attr">"500"</span>: {
+        <span class="code-attr">"$value"</span>: <span class="code-str">"#1ABC9C"</span>,
+        <span class="code-attr">"$type"</span>: <span class="code-str">"color"</span>
+      }
+    },
+    <span class="code-attr">"primary"</span>: {
+      <span class="code-attr">"$value"</span>: <span class="code-str">"{color.teal.500}"</span>,
+      <span class="code-attr">"$type"</span>: <span class="code-str">"color"</span>,
+      <span class="code-attr">"$description"</span>: <span class="code-str">"Primary brand color"</span>
+    }
+  },
+  <span class="code-attr">"spacing"</span>: {
+    <span class="code-attr">"sm"</span>: { <span class="code-attr">"$value"</span>: <span class="code-str">"8px"</span>, <span class="code-attr">"$type"</span>: <span class="code-str">"dimension"</span> },
+    <span class="code-attr">"md"</span>: { <span class="code-attr">"$value"</span>: <span class="code-str">"16px"</span>, <span class="code-attr">"$type"</span>: <span class="code-str">"dimension"</span> }
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../itcss/" class="method-nav__link">
+        <span class="method-nav__label">← Previous</span>
+        <span class="method-nav__name">ITCSS</span>
+      </a>
+      <a href="../7-1-sass/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">Next →</span>
+        <span class="method-nav__name">7-1 SASS Pattern</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer"><p>Design System Methodologies — A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) { t.classList.remove('code-tab--active'); });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) { b.hidden = b.id !== targetId; });
+    }
+    function setThemeDemo(theme) {
+      var el = document.getElementById('tokenDemo');
+      var themes = {
+        default: { primary: '#1ABC9C', bg: '#f0fdf9', text: '#064e3b' },
+        ocean: { primary: '#2563EB', bg: '#eff6ff', text: '#1e3a5f' },
+        sunset: { primary: '#F97316', bg: '#fff7ed', text: '#7c2d12' }
+      };
+      var t = themes[theme];
+      el.style.setProperty('--token-primary', t.primary);
+      el.style.setProperty('--token-bg', t.bg);
+      el.style.setProperty('--token-text', t.text);
+    }
+  </script>
+</body>
+</html>

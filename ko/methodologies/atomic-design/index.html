@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Atomic Design — 디자인 시스템 방법론</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>
+    :root { --method-accent: #E74C3C; --method-accent-rgb: 231, 76, 60; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 이동</a>
+  <div class="scroll-progress"></div>
+
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS 방법론</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <span class="nav__lang-btn nav__lang-btn--active">KO</span>
+        <a href="../../../en/methodologies/atomic-design/" class="nav__lang-btn" onclick="saveLang('en')">EN</a>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="테마 전환">◐</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← 모든 방법론</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">컴포넌트 조직화</span>
+        <span class="detail-tag">2013</span>
+      </div>
+      <h1 class="detail-hero__title">Atomic Design</h1>
+      <p class="detail-hero__subtitle">화학에서 영감을 받아 UI 컴포넌트를 계층적으로 구조화하는 방법론 — 가장 단순한 원자(Atom)부터 완성된 페이지까지.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat">
+          <span class="detail-stat__label">저자</span>
+          <span class="detail-stat__value">Brad Frost</span>
+        </div>
+        <div class="detail-stat">
+          <span class="detail-stat__label">연도</span>
+          <span class="detail-stat__value">2013</span>
+        </div>
+        <div class="detail-stat">
+          <span class="detail-stat__label">카테고리</span>
+          <span class="detail-stat__value">컴포넌트 조직화</span>
+        </div>
+        <div class="detail-stat">
+          <span class="detail-stat__label">복잡도</span>
+          <span class="detail-stat__value">보통</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div class="layers-diagram">
+        <div class="layers-diagram__item" style="opacity: 0.5; max-width: 60%;">
+          <span class="layers-diagram__num">1</span>
+          <span class="layers-diagram__label">Atoms</span>
+          <span class="layers-diagram__desc">버튼, 입력 필드, 레이블</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity: 0.6; max-width: 70%;">
+          <span class="layers-diagram__num">2</span>
+          <span class="layers-diagram__label">Molecules</span>
+          <span class="layers-diagram__desc">검색 폼, 입력 그룹</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity: 0.75; max-width: 80%;">
+          <span class="layers-diagram__num">3</span>
+          <span class="layers-diagram__label">Organisms</span>
+          <span class="layers-diagram__desc">헤더, 상품 카드</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity: 0.88; max-width: 90%;">
+          <span class="layers-diagram__num">4</span>
+          <span class="layers-diagram__label">Templates</span>
+          <span class="layers-diagram__desc">페이지 레이아웃</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity: 1;">
+          <span class="layers-diagram__num">5</span>
+          <span class="layers-diagram__label">Pages</span>
+          <span class="layers-diagram__desc">실제 콘텐츠가 적용된 인스턴스</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title">
+        <span class="detail-section__title-icon">💡</span>
+        핵심 개념
+      </h2>
+      <div class="detail-section__text">
+        <p>Atomic Design은 Brad Frost가 화학에서 영감을 받아 만든 방법론입니다. 모든 물질이 원자로 이루어지고, 원자가 결합하여 분자를 이루며, 더 복잡한 유기체를 구성하듯이, UI 인터페이스도 기본 구성 요소로 분해한 뒤 이를 조합하여 점점 더 복잡한 컴포넌트를 만들 수 있습니다.</p>
+        <p>다섯 단계의 계층은 디자이너와 개발자 모두에게 명확한 사고 모델을 제공합니다. <strong>Atoms</strong>는 가장 기본적인 HTML 요소 — 버튼, 입력 필드, 레이블 등 더 이상 분해할 수 없는 요소입니다. <strong>Molecules</strong>는 하나의 단위로 함께 작동하는 Atom의 간단한 조합입니다(예: 입력 필드와 버튼으로 구성된 검색 폼). <strong>Organisms</strong>는 Molecule과 Atom으로 이루어진 복잡한 UI 섹션입니다(예: 로고, 내비게이션, 검색 기능을 포함한 헤더).</p>
+        <p><strong>Templates</strong>는 실제 콘텐츠 없이 레이아웃 구조를 정의하는 페이지 수준의 와이어프레임입니다. <strong>Pages</strong>는 실제 대표 콘텐츠가 적용된 Template의 구체적인 인스턴스로, 전체 디자인 시스템의 효과를 검증하는 단계입니다.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="detail-section">
+      <h2 class="detail-section__title">
+        <span class="detail-section__title-icon">⚡</span>
+        라이브 데모
+      </h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>Atomic Design 실전 예시</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">소스 보기</button>
+        </div>
+        <div class="live-demo__preview">
+          <!-- ATOM: Button -->
+          <div style="margin-bottom: 24px;">
+            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px;">⚛️ Atom — 버튼</p>
+            <button style="padding: 10px 20px; background: var(--method-accent); color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">구독하기</button>
+          </div>
+
+          <!-- MOLECULE: Input + Button -->
+          <div style="margin-bottom: 24px;">
+            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px;">🧬 Molecule — 검색 폼</p>
+            <div style="display: flex; gap: 8px; max-width: 360px;">
+              <input type="text" placeholder="검색어 입력..." style="flex: 1; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-elevated); color: var(--ink); font-size: 14px; font-family: inherit;" />
+              <button style="padding: 10px 20px; background: var(--method-accent); color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">검색</button>
+            </div>
+          </div>
+
+          <!-- ORGANISM: Card -->
+          <div style="margin-bottom: 0;">
+            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px;">🦠 Organism — 상품 카드</p>
+            <div style="max-width: 300px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg-elevated);">
+              <div style="height: 120px; background: linear-gradient(135deg, rgba(231,76,60,0.2), rgba(231,76,60,0.05));"></div>
+              <div style="padding: 16px;">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 4px;">상품명</h3>
+                <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">이 상품에 대한 간단한 설명입니다.</p>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 18px; font-weight: 700; color: var(--method-accent);">₩49,000</span>
+                  <button style="padding: 8px 16px; background: var(--method-accent); color: #fff; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;">장바구니 담기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">/* Atom: Button */</span>
+<span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"btn btn--primary"</span><span class="code-tag">&gt;</span>Subscribe<span class="code-tag">&lt;/button&gt;</span>
+
+<span class="code-cm">/* Molecule: Search Form */</span>
+<span class="code-tag">&lt;form</span> <span class="code-attr">class</span>=<span class="code-str">"search-form"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;input</span> <span class="code-attr">class</span>=<span class="code-str">"input"</span> <span class="code-attr">type</span>=<span class="code-str">"text"</span> /&gt;
+  <span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"btn btn--primary"</span><span class="code-tag">&gt;</span>Search<span class="code-tag">&lt;/button&gt;</span>
+<span class="code-tag">&lt;/form&gt;</span>
+
+<span class="code-cm">/* Organism: Product Card */</span>
+<span class="code-tag">&lt;article</span> <span class="code-attr">class</span>=<span class="code-str">"product-card"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;img</span> <span class="code-attr">class</span>=<span class="code-str">"product-card__image"</span> /&gt;
+  <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"product-card__body"</span><span class="code-tag">&gt;</span>
+    <span class="code-tag">&lt;h3&gt;</span>Product Name<span class="code-tag">&lt;/h3&gt;</span>
+    <span class="code-tag">&lt;p&gt;</span>Description<span class="code-tag">&lt;/p&gt;</span>
+    <span class="code-tag">&lt;span</span> <span class="code-attr">class</span>=<span class="code-str">"price"</span><span class="code-tag">&gt;</span>$49<span class="code-tag">&lt;/span&gt;</span>
+    <span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"btn btn--primary"</span><span class="code-tag">&gt;</span>Add to Cart<span class="code-tag">&lt;/button&gt;</span>
+  <span class="code-tag">&lt;/div&gt;</span>
+<span class="code-tag">&lt;/article&gt;</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strengths & Limitations -->
+    <section class="detail-section">
+      <h2 class="detail-section__title">
+        <span class="detail-section__title-icon">⚖️</span>
+        장점과 한계
+      </h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">✓ 장점</h3>
+          <ul class="pros-cons__list">
+            <li>디자이너와 개발자가 공유할 수 있는 명확한 사고 모델</li>
+            <li>재사용성 향상 — 한 번 만든 컴포넌트를 어디서든 활용</li>
+            <li>대규모 디자인 시스템에서도 뛰어난 확장성</li>
+            <li>최신 컴포넌트 프레임워크(React, Vue)와 자연스럽게 호환</li>
+            <li>디자인에서 개발로의 핸드오프에 최적화</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">✗ 한계</h3>
+          <ul class="pros-cons__list">
+            <li>분류 기준의 모호함 — Molecule과 Organism의 경계가 불분명</li>
+            <li>소규모 프로젝트에는 과도한 설계가 될 수 있음</li>
+            <li>CSS 우선순위나 네이밍 규칙은 다루지 않음</li>
+            <li>Template과 Page의 구분이 혼란스러울 수 있음</li>
+            <li>팀 내 분류 기준에 대한 합의가 필요</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">이런 팀에 적합합니다</h3>
+        <p class="best-for__text">확장 가능한 디자인 시스템을 처음부터 구축하는 팀에 이상적입니다. 디자이너와 개발자 모두가 참조할 수 있는 명확한 계층 구조가 필요할 때 특히 유용하며, React, Vue, Svelte 같은 컴포넌트 기반 프레임워크와 궁합이 잘 맞습니다.</p>
+      </div>
+    </section>
+
+    <!-- Code Implementation -->
+    <section class="detail-section">
+      <h2 class="detail-section__title">
+        <span class="detail-section__title-icon">📝</span>
+        구현 방법
+      </h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-html')">HTML 구조</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-css')">CSS</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-fs')">파일 구조</button>
+        </div>
+        <pre class="code-block" id="code-html"><code><span class="code-cm">&lt;!-- Atom --&gt;</span>
+<span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"btn"</span><span class="code-tag">&gt;</span>Click me<span class="code-tag">&lt;/button&gt;</span>
+<span class="code-tag">&lt;input</span> <span class="code-attr">class</span>=<span class="code-str">"input"</span> <span class="code-attr">type</span>=<span class="code-str">"text"</span> /&gt;
+<span class="code-tag">&lt;label</span> <span class="code-attr">class</span>=<span class="code-str">"label"</span><span class="code-tag">&gt;</span>Name<span class="code-tag">&lt;/label&gt;</span>
+
+<span class="code-cm">&lt;!-- Molecule: combines atoms --&gt;</span>
+<span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"form-field"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;label</span> <span class="code-attr">class</span>=<span class="code-str">"label"</span><span class="code-tag">&gt;</span>Email<span class="code-tag">&lt;/label&gt;</span>
+  <span class="code-tag">&lt;input</span> <span class="code-attr">class</span>=<span class="code-str">"input"</span> <span class="code-attr">type</span>=<span class="code-str">"email"</span> /&gt;
+<span class="code-tag">&lt;/div&gt;</span>
+
+<span class="code-cm">&lt;!-- Organism: complex section --&gt;</span>
+<span class="code-tag">&lt;header</span> <span class="code-attr">class</span>=<span class="code-str">"site-header"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;a</span> <span class="code-attr">class</span>=<span class="code-str">"logo"</span><span class="code-tag">&gt;</span>Brand<span class="code-tag">&lt;/a&gt;</span>
+  <span class="code-tag">&lt;nav</span> <span class="code-attr">class</span>=<span class="code-str">"nav-list"</span><span class="code-tag">&gt;</span>...<span class="code-tag">&lt;/nav&gt;</span>
+  <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"search-form"</span><span class="code-tag">&gt;</span>...<span class="code-tag">&lt;/div&gt;</span>
+<span class="code-tag">&lt;/header&gt;</span></code></pre>
+        <pre class="code-block" id="code-css" hidden><code><span class="code-cm">/* Atoms */</span>
+<span class="code-sel">.btn</span> {
+  <span class="code-kw">padding</span>: <span class="code-val">10px 20px</span>;
+  <span class="code-kw">border-radius</span>: <span class="code-val">8px</span>;
+  <span class="code-kw">font-weight</span>: <span class="code-val">600</span>;
+}
+<span class="code-sel">.input</span> {
+  <span class="code-kw">padding</span>: <span class="code-val">10px 14px</span>;
+  <span class="code-kw">border</span>: <span class="code-val">1px solid var(--line)</span>;
+  <span class="code-kw">border-radius</span>: <span class="code-val">8px</span>;
+}
+
+<span class="code-cm">/* Molecules */</span>
+<span class="code-sel">.form-field</span> {
+  <span class="code-kw">display</span>: <span class="code-val">flex</span>;
+  <span class="code-kw">flex-direction</span>: <span class="code-val">column</span>;
+  <span class="code-kw">gap</span>: <span class="code-val">4px</span>;
+}
+<span class="code-sel">.search-form</span> {
+  <span class="code-kw">display</span>: <span class="code-val">flex</span>;
+  <span class="code-kw">gap</span>: <span class="code-val">8px</span>;
+}
+
+<span class="code-cm">/* Organisms */</span>
+<span class="code-sel">.site-header</span> {
+  <span class="code-kw">display</span>: <span class="code-val">flex</span>;
+  <span class="code-kw">align-items</span>: <span class="code-val">center</span>;
+  <span class="code-kw">justify-content</span>: <span class="code-val">space-between</span>;
+  <span class="code-kw">padding</span>: <span class="code-val">16px 24px</span>;
+}</code></pre>
+        <pre class="code-block" id="code-fs" hidden><code><span class="code-cm">/* Recommended file structure */</span>
+components/
+├── atoms/
+│   ├── Button/
+│   │   ├── Button.jsx
+│   │   └── Button.css
+│   ├── Input/
+│   └── Label/
+├── molecules/
+│   ├── SearchForm/
+│   ├── FormField/
+│   └── NavItem/
+├── organisms/
+│   ├── Header/
+│   ├── ProductCard/
+│   └── Footer/
+├── templates/
+│   ├── MainLayout/
+│   └── DashboardLayout/
+└── pages/
+    ├── HomePage/
+    └── ProductPage/</code></pre>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="method-nav">
+      <a href="../domain-driven/" class="method-nav__link">
+        <span class="method-nav__label">← 이전</span>
+        <span class="method-nav__name">Domain-Driven Design</span>
+      </a>
+      <a href="../bem/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">다음 →</span>
+        <span class="method-nav__name">BEM</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>디자인 시스템 방법론 — 13가지 접근 방식에 대한 시각적 가이드.</p>
+  </footer>
+
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) {
+        t.classList.remove('code-tab--active');
+      });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) {
+        b.hidden = b.id !== targetId;
+      });
+    }
+  </script>
+</body>
+</html>

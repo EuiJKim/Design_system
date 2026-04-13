@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>BEM — 디자인 시스템 방법론</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #3498DB; --method-accent-rgb: 52, 152, 219; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 이동</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS 방법론</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <span class="nav__lang-btn nav__lang-btn--active">KO</span>
+        <a href="../../../en/methodologies/bem/" class="nav__lang-btn" onclick="saveLang('en')">EN</a>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="테마 전환">◐</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← 모든 방법론</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">CSS 아키텍처</span>
+        <span class="detail-tag">2009</span>
+      </div>
+      <h1 class="detail-hero__title">BEM</h1>
+      <p class="detail-hero__subtitle">Block, Element, Modifier — 어떤 규모에서도 스타일시트를 예측 가능하고 유지보수하기 쉽게 만들어 주는 엄격한 CSS 네이밍 컨벤션입니다.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">개발자</span><span class="detail-stat__value">Yandex</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">연도</span><span class="detail-stat__value">2009</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">분류</span><span class="detail-stat__value">CSS 네이밍</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">난이도</span><span class="detail-stat__value">낮음</span></div>
+      </div>
+    </section>
+
+    <!-- Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; justify-content: center;">
+        <!-- Block -->
+        <div style="border: 3px solid var(--method-accent); border-radius: 16px; padding: 20px; min-width: 180px;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Block</div>
+          <code style="font-size: 16px; font-weight: 700; color: var(--ink);">.card</code>
+          <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="border: 2px dashed rgba(52,152,219,0.5); border-radius: 8px; padding: 10px;">
+              <div style="font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">Element</div>
+              <code style="font-size: 13px;">.card<span style="color: var(--method-accent); font-weight: 700;">__title</span></code>
+            </div>
+            <div style="border: 2px dashed rgba(52,152,219,0.5); border-radius: 8px; padding: 10px;">
+              <div style="font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">Element</div>
+              <code style="font-size: 13px;">.card<span style="color: var(--method-accent); font-weight: 700;">__image</span></code>
+            </div>
+          </div>
+        </div>
+        <!-- Modifier -->
+        <div style="border: 3px solid rgba(52,152,219,0.4); border-radius: 16px; padding: 20px; min-width: 180px; background: rgba(52,152,219,0.04);">
+          <div style="font-size: 12px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Modifier</div>
+          <code style="font-size: 16px; font-weight: 700; color: var(--ink);">.card<span style="color: var(--method-accent);">--featured</span></code>
+          <div style="margin-top: 12px; font-size: 12px; color: var(--muted);">다른 스타일이 적용된 Block의 변형</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>핵심 개념</h2>
+      <div class="detail-section__text">
+        <p>BEM(Block, Element, Modifier)은 Yandex에서 개발한 네이밍 방법론으로, CSS 클래스에 투명하고 이해하기 쉬운 구조를 부여합니다. 모든 클래스 이름이 자신의 역할과 다른 컴포넌트와의 관계를 정확히 설명합니다.</p>
+        <p><strong>Block</strong>은 독립적인 엔티티로, 그 자체로 의미를 갖습니다(<code>.card</code>, <code>.menu</code>, <code>.btn</code>). <strong>Element</strong>는 Block의 일부로, 독립적인 의미가 없으며 해당 Block에 의미적으로 종속됩니다(<code>.card__title</code>, <code>.menu__item</code>). <strong>Modifier</strong>는 Block이나 Element의 외관 또는 동작을 변경하는 플래그입니다(<code>.card--featured</code>, <code>.btn--disabled</code>).</p>
+        <p>BEM의 핵심 통찰은 플랫 셀렉터를 강제한다는 점입니다 — 중첩 없음, 결합자 없음, 명시도(specificity) 충돌 없음. 모든 요소가 하나의 고유한 클래스 이름을 갖습니다. 이 덕분에 프로젝트 규모에 관계없이 CSS 유지보수가 예측 가능해집니다.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚡</span>라이브 데모</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>BEM 네이밍 실전 예시</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">소스 보기</button>
+        </div>
+        <div class="live-demo__preview">
+          <style>
+            .demo-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; max-width: 280px; background: var(--bg-elevated); }
+            .demo-card__image { height: 100px; background: linear-gradient(135deg, rgba(52,152,219,0.3), rgba(52,152,219,0.05)); }
+            .demo-card__body { padding: 16px; }
+            .demo-card__title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+            .demo-card__text { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+            .demo-card__action { padding: 8px 16px; background: var(--method-accent); color: #fff; border: none; border-radius: 6px; font-size: 13px; cursor: pointer; }
+            .demo-card--featured { border-color: var(--method-accent); box-shadow: 0 4px 16px rgba(52,152,219,0.2); }
+            .demo-card--featured .demo-card__image { background: linear-gradient(135deg, rgba(52,152,219,0.5), rgba(52,152,219,0.15)); }
+          </style>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <p style="font-size: 11px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.1em;">기본 Block</p>
+              <div class="demo-card">
+                <div class="demo-card__image"></div>
+                <div class="demo-card__body">
+                  <h3 class="demo-card__title">카드 제목</h3>
+                  <p class="demo-card__text">일반 카드 요소입니다.</p>
+                  <button class="demo-card__action">액션</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p style="font-size: 11px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.1em;">Modifier 적용</p>
+              <div class="demo-card demo-card--featured">
+                <div class="demo-card__image"></div>
+                <div class="demo-card__body">
+                  <h3 class="demo-card__title">추천 카드</h3>
+                  <p class="demo-card__text">--featured Modifier를 사용합니다.</p>
+                  <button class="demo-card__action">액션</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">/* Block */</span>
+<span class="code-sel">.card</span> { <span class="code-kw">border</span>: <span class="code-val">1px solid #ddd</span>; <span class="code-kw">border-radius</span>: <span class="code-val">12px</span>; }
+
+<span class="code-cm">/* Elements */</span>
+<span class="code-sel">.card__image</span> { <span class="code-kw">height</span>: <span class="code-val">100px</span>; }
+<span class="code-sel">.card__title</span> { <span class="code-kw">font-weight</span>: <span class="code-val">700</span>; }
+<span class="code-sel">.card__text</span>  { <span class="code-kw">color</span>: <span class="code-val">#666</span>; }
+
+<span class="code-cm">/* Modifier */</span>
+<span class="code-sel">.card--featured</span> {
+  <span class="code-kw">border-color</span>: <span class="code-val">#3498DB</span>;
+  <span class="code-kw">box-shadow</span>: <span class="code-val">0 4px 16px rgba(52,152,219,0.2)</span>;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pros/Cons -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>장점과 한계</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">✓ 장점</h3>
+          <ul class="pros-cons__list">
+            <li>CSS 명시도 충돌을 제거합니다 — 플랫 셀렉터만 사용</li>
+            <li>자기 문서화: 클래스 이름만으로 구조를 파악할 수 있습니다</li>
+            <li>배우기 쉽고, 도입 장벽이 낮습니다</li>
+            <li>어떤 프레임워크든, 순수 CSS에서도 사용 가능합니다</li>
+            <li>코드 리뷰가 빨라집니다 — 구조가 클래스 이름에 드러나기 때문입니다</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">✗ 한계</h3>
+          <ul class="pros-cons__list">
+            <li>클래스 이름이 길고 장황해질 수 있습니다</li>
+            <li>파일 구성이나 아키텍처까지 다루지는 않습니다</li>
+            <li>Modifier 체이닝이 HTML 마크업을 비대하게 만들 수 있습니다</li>
+            <li>손자 요소에서 어색한 네이밍이 발생합니다 (.block__el__subel은 잘못된 형태)</li>
+            <li>작고 비공식적인 프로젝트에서는 다소 경직되게 느껴질 수 있습니다</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">적합한 환경</h3>
+        <p class="best-for__text">CSS 충돌이 실질적인 문제인, 공유 코드베이스에서 일하는 대규모 팀에 적합합니다. 다른 방법론과 결합하여 네이밍 레이어로 사용하면 탁월합니다 (예: 구조에는 Atomic Design + 네이밍에는 BEM).</p>
+      </div>
+    </section>
+
+    <!-- Code -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">📝</span>구현 방법</h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-naming')">네이밍 규칙</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-example')">전체 예시</button>
+        </div>
+        <pre class="code-block" id="code-naming"><code><span class="code-cm">/* ✅ 올바른 BEM */</span>
+<span class="code-sel">.header</span>              <span class="code-cm">/* Block */</span>
+<span class="code-sel">.header__logo</span>        <span class="code-cm">/* Element */</span>
+<span class="code-sel">.header__nav</span>         <span class="code-cm">/* Element */</span>
+<span class="code-sel">.header--sticky</span>      <span class="code-cm">/* Modifier */</span>
+
+<span class="code-cm">/* ❌ 잘못된 예 — Element를 중첩하지 마세요 */</span>
+<span class="code-sel">.header__nav__item</span>   <span class="code-cm">/* 잘못됨! */</span>
+<span class="code-sel">.nav__item</span>           <span class="code-cm">/* 대신 새로운 Block을 만드세요 */</span>
+
+<span class="code-cm">/* ❌ 잘못된 예 — 셀렉터를 체이닝하지 마세요 */</span>
+<span class="code-sel">.header .logo</span>        <span class="code-cm">/* 잘못됨! 명시도가 생깁니다 */</span>
+<span class="code-sel">.header__logo</span>        <span class="code-cm">/* 플랫 클래스를 사용하세요 */</span></code></pre>
+        <pre class="code-block" id="code-example" hidden><code><span class="code-tag">&lt;nav</span> <span class="code-attr">class</span>=<span class="code-str">"nav"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;a</span> <span class="code-attr">class</span>=<span class="code-str">"nav__logo"</span><span class="code-tag">&gt;</span>Brand<span class="code-tag">&lt;/a&gt;</span>
+  <span class="code-tag">&lt;ul</span> <span class="code-attr">class</span>=<span class="code-str">"nav__list"</span><span class="code-tag">&gt;</span>
+    <span class="code-tag">&lt;li</span> <span class="code-attr">class</span>=<span class="code-str">"nav__item"</span><span class="code-tag">&gt;</span>Home<span class="code-tag">&lt;/li&gt;</span>
+    <span class="code-tag">&lt;li</span> <span class="code-attr">class</span>=<span class="code-str">"nav__item nav__item--active"</span><span class="code-tag">&gt;</span>About<span class="code-tag">&lt;/li&gt;</span>
+    <span class="code-tag">&lt;li</span> <span class="code-attr">class</span>=<span class="code-str">"nav__item"</span><span class="code-tag">&gt;</span>Contact<span class="code-tag">&lt;/li&gt;</span>
+  <span class="code-tag">&lt;/ul&gt;</span>
+  <span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"nav__toggle"</span><span class="code-tag">&gt;</span>Menu<span class="code-tag">&lt;/button&gt;</span>
+<span class="code-tag">&lt;/nav&gt;</span>
+
+<span class="code-sel">.nav</span>              { <span class="code-kw">display</span>: <span class="code-val">flex</span>; <span class="code-kw">align-items</span>: <span class="code-val">center</span>; }
+<span class="code-sel">.nav__logo</span>        { <span class="code-kw">font-weight</span>: <span class="code-val">700</span>; }
+<span class="code-sel">.nav__list</span>        { <span class="code-kw">display</span>: <span class="code-val">flex</span>; <span class="code-kw">gap</span>: <span class="code-val">16px</span>; }
+<span class="code-sel">.nav__item</span>        { <span class="code-kw">color</span>: <span class="code-val">#666</span>; }
+<span class="code-sel">.nav__item--active</span> { <span class="code-kw">color</span>: <span class="code-val">#3498DB</span>; <span class="code-kw">font-weight</span>: <span class="code-val">600</span>; }
+<span class="code-sel">.nav__toggle</span>      { <span class="code-kw">display</span>: <span class="code-val">none</span>; }</code></pre>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../atomic-design/" class="method-nav__link">
+        <span class="method-nav__label">← 이전</span>
+        <span class="method-nav__name">Atomic Design</span>
+      </a>
+      <a href="../oocss/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">다음 →</span>
+        <span class="method-nav__name">OOCSS</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer"><p>디자인 시스템 방법론 — 13가지 접근법을 한눈에 살펴보는 시각적 가이드.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) { t.classList.remove('code-tab--active'); });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) { b.hidden = b.id !== targetId; });
+    }
+  </script>
+</body>
+</html>

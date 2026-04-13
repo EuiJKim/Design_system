@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>ITCSS — 디자인 시스템 방법론</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #E67E22; --method-accent-rgb: 230, 126, 34; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 이동</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true"><div class="aurora__blob aurora__blob--1" style="background:var(--method-accent);"></div><div class="aurora__blob aurora__blob--2"></div><div class="aurora__blob aurora__blob--3"></div></div>
+  <nav class="nav"><a href="../../" class="nav__logo"><span class="nav__logo-icon" aria-hidden="true">DS</span><span>DS 방법론</span></a><div class="nav__actions"><div class="nav__lang-toggle"><span class="nav__lang-btn nav__lang-btn--active">KO</span><a href="../../../en/methodologies/itcss/" class="nav__lang-btn" onclick="saveLang('en')">EN</a></div><button class="nav__theme-btn" onclick="toggleTheme()" aria-label="테마 전환">◐</button></div></nav>
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← 모든 방법론</a>
+      <div class="detail-hero__tags"><span class="detail-tag detail-tag--accent">CSS 아키텍처</span><span class="detail-tag">2015</span></div>
+      <h1 class="detail-hero__title">ITCSS</h1>
+      <p class="detail-hero__subtitle">역삼각형 CSS — 일반적인 것에서 구체적인 것으로, 낮은 특이성에서 높은 특이성 순으로 스타일시트를 구성합니다.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">저자</span><span class="detail-stat__value">Harry Roberts</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">연도</span><span class="detail-stat__value">2015</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">카테고리</span><span class="detail-stat__value">특이성 관리</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">복잡도</span><span class="detail-stat__value">높음</span></div>
+      </div>
+    </section>
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div class="layers-diagram" style="max-width:460px;">
+        <div class="layers-diagram__item" style="opacity:0.35;max-width:50%;"><span class="layers-diagram__num">1</span><span class="layers-diagram__label">Settings</span><span class="layers-diagram__desc">변수, 설정</span></div>
+        <div class="layers-diagram__item" style="opacity:0.45;max-width:58%;"><span class="layers-diagram__num">2</span><span class="layers-diagram__label">Tools</span><span class="layers-diagram__desc">믹스인, 함수</span></div>
+        <div class="layers-diagram__item" style="opacity:0.55;max-width:66%;"><span class="layers-diagram__num">3</span><span class="layers-diagram__label">Generic</span><span class="layers-diagram__desc">리셋, normalize</span></div>
+        <div class="layers-diagram__item" style="opacity:0.65;max-width:74%;"><span class="layers-diagram__num">4</span><span class="layers-diagram__label">Elements</span><span class="layers-diagram__desc">기본 HTML 요소</span></div>
+        <div class="layers-diagram__item" style="opacity:0.75;max-width:82%;"><span class="layers-diagram__num">5</span><span class="layers-diagram__label">Objects</span><span class="layers-diagram__desc">레이아웃 패턴</span></div>
+        <div class="layers-diagram__item" style="opacity:0.88;max-width:91%;"><span class="layers-diagram__num">6</span><span class="layers-diagram__label">Components</span><span class="layers-diagram__desc">UI 컴포넌트</span></div>
+        <div class="layers-diagram__item"><span class="layers-diagram__num">7</span><span class="layers-diagram__label">Utilities</span><span class="layers-diagram__desc">!important 헬퍼</span></div>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>핵심 개념</h2>
+      <div class="detail-section__text">
+        <p>ITCSS는 CSS를 역삼각형으로 시각화합니다. 꼭대기(넓은 부분)는 가장 일반적이고 특이성이 낮은 CSS입니다. 아래로 갈수록(좁은 부분) CSS가 더 구체적이고 특이성이 높아집니다. 7개 레이어로 구성됩니다.</p>
+        <p><strong>Settings</strong>(변수), <strong>Tools</strong>(믹스인), <strong>Generic</strong>(리셋), <strong>Elements</strong>(기본 HTML), <strong>Objects</strong>(레이아웃 패턴), <strong>Components</strong>(UI 컴포넌트), <strong>Utilities</strong>(!important 헬퍼). 이 순서를 따르면 특이성 전쟁이 완전히 사라집니다.</p>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>강점과 한계</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--pro">✓ 강점</h3><ul class="pros-cons__list"><li>특이성 충돌 완전 제거</li><li>논리적 레이어 순서</li><li>BEM과 훌륭한 조합</li><li>대규모 코드베이스에 확장 가능</li><li>체계적 코드 리뷰 가능</li></ul></div>
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--con">✗ 한계</h3><ul class="pros-cons__list"><li>높은 학습 곡선</li><li>전처리기가 있어야 완전한 효과</li><li>전면 도입 필수 (부분 적용 어려움)</li><li>7개 레이어가 무겁게 느껴질 수 있음</li><li>엄격한 순서 유지에 팀 규율 필요</li></ul></div>
+      </div>
+      <div class="best-for"><h3 class="best-for__title">적합한 상황</h3><p class="best-for__text">CSS 특이성 전쟁이 실제 문제인 대규모 프로젝트. BEM과 결합하면 더욱 강력합니다.</p></div>
+    </section>
+    <nav class="method-nav">
+      <a href="../smacss/" class="method-nav__link"><span class="method-nav__label">← 이전</span><span class="method-nav__name">SMACSS</span></a>
+      <a href="../design-tokens/" class="method-nav__link method-nav__link--next"><span class="method-nav__label">다음 →</span><span class="method-nav__name">Design Tokens</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><p>디자인 시스템 방법론 — 13가지 접근법을 시각적으로 안내합니다.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+</body>
+</html>

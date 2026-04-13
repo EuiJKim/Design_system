@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>BPM / ABEM — 디자인 시스템 방법론</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #8B5CF6; --method-accent-rgb: 139, 92, 246; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 이동</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true"><div class="aurora__blob aurora__blob--1" style="background:var(--method-accent);"></div><div class="aurora__blob aurora__blob--2"></div><div class="aurora__blob aurora__blob--3"></div></div>
+  <nav class="nav"><a href="../../" class="nav__logo"><span class="nav__logo-icon" aria-hidden="true">DS</span><span>DS 방법론</span></a><div class="nav__actions"><div class="nav__lang-toggle"><span class="nav__lang-btn nav__lang-btn--active">KO</span><a href="../../../en/methodologies/bpm-abem/" class="nav__lang-btn" onclick="saveLang('en')">EN</a></div><button class="nav__theme-btn" onclick="toggleTheme()" aria-label="테마 전환">◐</button></div></nav>
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← 모든 방법론</a>
+      <div class="detail-hero__tags"><span class="detail-tag detail-tag--accent">CSS 아키텍처</span><span class="detail-tag">모던</span></div>
+      <h1 class="detail-hero__title">BPM / ABEM</h1>
+      <p class="detail-hero__subtitle">BEM과 CSS 커스텀 속성의 결합 — 구조화된 네이밍에 스코프 변수를 통한 강력한 테마 지원.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">기원</span><span class="detail-stat__value">모던 CSS 진화</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">카테고리</span><span class="detail-stat__value">아키텍처 + 테마</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">복잡도</span><span class="detail-stat__value">보통</span></div>
+      </div>
+    </section>
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:20px;">
+        <div style="border:3px solid var(--method-accent);border-radius:16px;padding:20px 32px;text-align:center;">
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">커스텀 속성을 가진 블록</div>
+          <code style="font-size:16px;font-weight:700;">.card { --card-bg; --card-radius; }</code>
+        </div>
+        <div style="display:flex;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--method-accent);"></div>
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--method-accent);opacity:0.6;"></div>
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--method-accent);opacity:0.3;"></div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);">속성 오버라이드로 테마 변형 — 추가 클래스 불필요</div>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>핵심 개념</h2>
+      <div class="detail-section__text">
+        <p><strong>BPM(Block Property Modifier)</strong>은 modifier 클래스를 CSS 커스텀 속성으로 대체해 BEM을 진화시킵니다. <code>.btn--large</code> 대신 <code>--btn-size</code>를 정의하면 새 CSS 클래스 없이 무한한 테마 변형이 가능합니다.</p>
+        <p><strong>ABEM(Atomic BEM)</strong>은 BEM 클래스에 원자적 접두사(<code>a-</code>atom, <code>m-</code>molecule, <code>o-</code>organism)를 추가합니다. 함께 사용하면 BEM의 구조적 접근에 런타임 테마 유연성을 가져옵니다.</p>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>강점과 한계</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--pro">✓ 강점</h3><ul class="pros-cons__list"><li>CSS 변수로 강력한 테마 지원</li><li>Modifier 클래스 폭발 감소</li><li>런타임 테마 전환 가능</li><li>BEM과 역호환</li><li>구조와 유연성 결합</li></ul></div>
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--con">✗ 한계</h3><ul class="pros-cons__list"><li>구형 브라우저 지원 우려 (IE11)</li><li>커스텀 속성 디버깅 어려움</li><li>속성 네이밍 분류 필요</li><li>BEM 위에 개념 추가 부담</li><li>비교적 니치한 방법론</li></ul></div>
+      </div>
+      <div class="best-for"><h3 class="best-for__title">적합한 상황</h3><p class="best-for__text">멀티 브랜드 디자인 시스템, 다크 모드, 런타임 테마 전환이 필요한 프로젝트에 적합합니다.</p></div>
+    </section>
+    <nav class="method-nav">
+      <a href="../utility-first/" class="method-nav__link"><span class="method-nav__label">← 이전</span><span class="method-nav__name">Utility-First CSS</span></a>
+      <a href="../shape-up/" class="method-nav__link method-nav__link--next"><span class="method-nav__label">다음 →</span><span class="method-nav__name">Shape Up</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><p>디자인 시스템 방법론 — 13가지 접근법을 시각적으로 안내합니다.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+</body>
+</html>

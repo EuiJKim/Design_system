@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>BPM / ABEM — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #8B5CF6; --method-accent-rgb: 139, 92, 246; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background:var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+  <nav class="nav">
+    <a href="../../" class="nav__logo"><span class="nav__logo-icon" aria-hidden="true">DS</span><span>DS Methods</span></a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/bpm-abem/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">CSS Architecture</span>
+        <span class="detail-tag">Modern</span>
+      </div>
+      <h1 class="detail-hero__title">BPM / ABEM</h1>
+      <p class="detail-hero__subtitle">BEM meets CSS custom properties — structured naming with powerful theming through scoped variables.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Origin</span><span class="detail-stat__value">Modern CSS Evolution</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">Architecture + Theming</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">Moderate</span></div>
+      </div>
+    </section>
+
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:20px;">
+        <div style="border:3px solid var(--method-accent);border-radius:16px;padding:20px 32px;text-align:center;">
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">Block with Custom Properties</div>
+          <code style="font-size:16px;font-weight:700;">.card { --card-bg; --card-radius; }</code>
+        </div>
+        <div style="display:flex;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--method-accent);"></div>
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--method-accent);opacity:0.6;"></div>
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--method-accent);opacity:0.3;"></div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);">Theme variants via property overrides — no extra classes</div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p><strong>BPM (Block Property Modifier)</strong> evolves BEM by replacing modifier classes with CSS custom properties. Instead of <code>.btn--large</code> and <code>.btn--primary</code>, you define <code>--btn-size</code> and <code>--btn-bg</code> on the block. This means infinite theme variations without creating new CSS classes.</p>
+        <p><strong>ABEM (Atomic BEM)</strong> adds atomic prefixes to BEM classes: <code>a-</code> for atoms, <code>m-</code> for molecules, <code>o-</code> for organisms. This merges Atomic Design's hierarchy with BEM's naming clarity.</p>
+        <p>Together, they bring runtime theming flexibility to BEM's structural approach. A single component can be restyled entirely by setting custom properties on a parent — no new CSS needed, no modifier class explosion.</p>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚡</span>Live Demo</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>Theme switching via CSS custom properties</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">Toggle Source</button>
+        </div>
+        <div class="live-demo__preview">
+          <style>
+            .bpm-card{--card-bg:var(--bg-elevated);--card-border:var(--line);--card-accent:#8B5CF6;padding:16px;border:1px solid var(--card-border);border-radius:12px;background:var(--card-bg);max-width:240px;transition:all .3s;}
+            .bpm-card h3{color:var(--card-accent);font-size:15px;margin-bottom:4px;transition:color .3s;}
+            .bpm-card p{font-size:13px;color:var(--muted);}
+            .bpm-card--ocean{--card-accent:#2563EB;--card-border:#2563EB33;}
+            .bpm-card--sunset{--card-accent:#F97316;--card-border:#F9731633;}
+          </style>
+          <div style="display:flex;gap:12px;margin-bottom:16px;">
+            <button onclick="document.getElementById('bpmDemo').className='bpm-card'" style="padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer;">Default</button>
+            <button onclick="document.getElementById('bpmDemo').className='bpm-card bpm-card--ocean'" style="padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer;">Ocean</button>
+            <button onclick="document.getElementById('bpmDemo').className='bpm-card bpm-card--sunset'" style="padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer;">Sunset</button>
+          </div>
+          <div id="bpmDemo" class="bpm-card">
+            <h3>Card Title</h3>
+            <p>Same block, different properties — no new CSS rules needed.</p>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">/* BPM: define properties on the block */</span>
+<span class="code-sel">.card</span> {
+  <span class="code-kw">--card-bg</span>: <span class="code-val">#fff</span>;
+  <span class="code-kw">--card-accent</span>: <span class="code-val">#8B5CF6</span>;
+  <span class="code-kw">background</span>: <span class="code-val">var(--card-bg)</span>;
+}
+<span class="code-sel">.card h3</span> { <span class="code-kw">color</span>: <span class="code-val">var(--card-accent)</span>; }
+
+<span class="code-cm">/* Override properties for themes */</span>
+<span class="code-sel">.card--ocean</span>  { <span class="code-kw">--card-accent</span>: <span class="code-val">#2563EB</span>; }
+<span class="code-sel">.card--sunset</span> { <span class="code-kw">--card-accent</span>: <span class="code-val">#F97316</span>; }
+
+<span class="code-cm">/* Or set from parent context: */</span>
+<span class="code-sel">.theme-ocean .card</span> { <span class="code-kw">--card-accent</span>: <span class="code-val">#2563EB</span>; }</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">✓ Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Powerful theming via CSS custom properties</li>
+            <li>Eliminates modifier class explosion</li>
+            <li>Runtime theme switching without JS</li>
+            <li>Backwards compatible with existing BEM code</li>
+            <li>Combines structural clarity with theming flexibility</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">✗ Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>Older browser support concerns (IE11)</li>
+            <li>Debugging CSS custom properties can be harder</li>
+            <li>Requires a property naming taxonomy</li>
+            <li>Adds conceptual overhead on top of BEM</li>
+            <li>Still a relatively niche methodology</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Multi-brand design systems, dark mode implementations, and any project where runtime theming is a core requirement.</p>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../utility-first/" class="method-nav__link"><span class="method-nav__label">← Previous</span><span class="method-nav__name">Utility-First CSS</span></a>
+      <a href="../shape-up/" class="method-nav__link method-nav__link--next"><span class="method-nav__label">Next →</span><span class="method-nav__name">Shape Up</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><p>Design System Methodologies — A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+</body>
+</html>

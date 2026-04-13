@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Domain-Driven Design — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #6366F1; --method-accent-rgb: 99, 102, 241; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background:var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+  <nav class="nav">
+    <a href="../../" class="nav__logo"><span class="nav__logo-icon" aria-hidden="true">DS</span><span>DS Methods</span></a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/domain-driven/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">Process</span>
+        <span class="detail-tag">2003</span>
+      </div>
+      <h1 class="detail-hero__title">Domain-Driven Design</h1>
+      <p class="detail-hero__subtitle">Organize code around business domains with bounded contexts — align frontend structure with domain language.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Author</span><span class="detail-stat__value">Eric Evans</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Year</span><span class="detail-stat__value">2003</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">Domain Architecture</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">High</span></div>
+      </div>
+    </section>
+
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center;">
+        <div style="border:2px dashed var(--method-accent);border-radius:16px;padding:20px;min-width:160px;">
+          <div style="font-size:11px;color:var(--method-accent);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">Auth Context</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="padding:6px 12px;background:rgba(99,102,241,0.1);border-radius:6px;font-size:12px;font-weight:600;color:var(--method-accent);text-align:center;">User</div>
+            <div style="padding:6px 12px;background:rgba(99,102,241,0.1);border-radius:6px;font-size:12px;font-weight:600;color:var(--method-accent);text-align:center;">Session</div>
+            <div style="padding:6px 12px;background:rgba(99,102,241,0.1);border-radius:6px;font-size:12px;font-weight:600;color:var(--method-accent);text-align:center;">Permission</div>
+          </div>
+        </div>
+        <div style="border:2px dashed var(--method-accent);border-radius:16px;padding:20px;min-width:160px;opacity:0.7;">
+          <div style="font-size:11px;color:var(--method-accent);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">Commerce Context</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="padding:6px 12px;background:rgba(99,102,241,0.1);border-radius:6px;font-size:12px;font-weight:600;color:var(--method-accent);text-align:center;">Order</div>
+            <div style="padding:6px 12px;background:rgba(99,102,241,0.1);border-radius:6px;font-size:12px;font-weight:600;color:var(--method-accent);text-align:center;">Product</div>
+            <div style="padding:6px 12px;background:rgba(99,102,241,0.1);border-radius:6px;font-size:12px;font-weight:600;color:var(--method-accent);text-align:center;">Cart</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p>Domain-Driven Design (DDD) organizes software around business domains using <strong>bounded contexts</strong> — self-contained modules where terms, models, and rules have specific meanings. The same word ("User") might mean different things in the Auth context (credentials, sessions) vs. the Commerce context (shipping address, order history).</p>
+        <p>Applied to frontend: instead of organizing by technical type (<code>components/</code>, <code>hooks/</code>, <code>utils/</code>), you organize by domain (<code>auth/</code>, <code>orders/</code>, <code>products/</code>). Each domain owns its components, state management, API calls, and types. Domains communicate through well-defined interfaces, not by importing each other's internals.</p>
+        <p>The result: each domain can evolve independently, new team members learn one domain at a time, and the codebase mirrors how the business actually works — making conversations between engineers and product people more natural.</p>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚡</span>Live Demo — File Structure Comparison</h2>
+      <div class="live-demo">
+        <div class="live-demo__header"><span>Traditional vs Domain-Driven Organization</span></div>
+        <div class="live-demo__preview" style="font-family:var(--font-mono);font-size:13px;line-height:1.8;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <div>
+              <p style="font-size:11px;color:#ef4444;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;font-family:var(--font-sans);font-weight:700;">Traditional (by type)</p>
+              <div style="color:var(--muted);">
+                src/<br>
+                &nbsp;&nbsp;components/<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;UserCard.tsx<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;OrderList.tsx<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;ProductGrid.tsx<br>
+                &nbsp;&nbsp;hooks/<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;useAuth.ts<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;useOrders.ts<br>
+                &nbsp;&nbsp;api/<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;auth.ts<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;orders.ts<br>
+              </div>
+            </div>
+            <div>
+              <p style="font-size:11px;color:#22c55e;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;font-family:var(--font-sans);font-weight:700;">Domain-Driven</p>
+              <div style="color:var(--ink);">
+                src/<br>
+                &nbsp;&nbsp;<span style="color:var(--method-accent);font-weight:600;">auth/</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;components/UserCard.tsx<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;hooks/useAuth.ts<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;api/auth.ts<br>
+                &nbsp;&nbsp;<span style="color:var(--method-accent);font-weight:600;">orders/</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;components/OrderList.tsx<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;hooks/useOrders.ts<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;api/orders.ts<br>
+                &nbsp;&nbsp;<span style="color:var(--muted);">shared/</span><br>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">✓ Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Code mirrors business language and structure</li>
+            <li>Clear module boundaries reduce coupling</li>
+            <li>Scales naturally with team size</li>
+            <li>Each domain can be independently deployed</li>
+            <li>New team members learn one domain at a time</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">✗ Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>Highest learning curve of all methodologies</li>
+            <li>Domain boundaries are subjective and debatable</li>
+            <li>Can create code duplication between domains</li>
+            <li>Overkill for simple applications</li>
+            <li>Requires deep understanding of the business</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Large enterprise applications with distinct business domains, multiple teams working in parallel, and complex business logic that should be reflected in code structure.</p>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../shape-up/" class="method-nav__link"><span class="method-nav__label">← Previous</span><span class="method-nav__name">Shape Up</span></a>
+      <a href="../atomic-design/" class="method-nav__link method-nav__link--next"><span class="method-nav__label">Next →</span><span class="method-nav__name">Atomic Design</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><p>Design System Methodologies — A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>SMACSS — 디자인 시스템 방법론</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #9B59B6; --method-accent-rgb: 155, 89, 182; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 이동</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true"><div class="aurora__blob aurora__blob--1" style="background:var(--method-accent);"></div><div class="aurora__blob aurora__blob--2"></div><div class="aurora__blob aurora__blob--3"></div></div>
+  <nav class="nav">
+    <a href="../../" class="nav__logo"><span class="nav__logo-icon" aria-hidden="true">DS</span><span>DS 방법론</span></a>
+    <div class="nav__actions"><div class="nav__lang-toggle"><span class="nav__lang-btn nav__lang-btn--active">KO</span><a href="../../../en/methodologies/smacss/" class="nav__lang-btn" onclick="saveLang('en')">EN</a></div><button class="nav__theme-btn" onclick="toggleTheme()" aria-label="테마 전환">◐</button></div>
+  </nav>
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← 모든 방법론</a>
+      <div class="detail-hero__tags"><span class="detail-tag detail-tag--accent">CSS 아키텍처</span><span class="detail-tag">2011</span></div>
+      <h1 class="detail-hero__title">SMACSS</h1>
+      <p class="detail-hero__subtitle">확장 가능하고 모듈화된 CSS 아키텍처 — CSS 규칙을 5가지 카테고리로 분류합니다.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">저자</span><span class="detail-stat__value">Jonathan Snook</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">연도</span><span class="detail-stat__value">2011</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">카테고리</span><span class="detail-stat__value">CSS 분류</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">복잡도</span><span class="detail-stat__value">보통</span></div>
+      </div>
+    </section>
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div class="layers-diagram" style="max-width:460px;">
+        <div class="layers-diagram__item" style="opacity:0.5;"><span class="layers-diagram__num">1</span><span class="layers-diagram__label">Base</span><span class="layers-diagram__desc">기본 HTML 요소 스타일</span></div>
+        <div class="layers-diagram__item" style="opacity:0.6;"><span class="layers-diagram__num">2</span><span class="layers-diagram__label">Layout</span><span class="layers-diagram__desc">주요 페이지 섹션 (l- 접두사)</span></div>
+        <div class="layers-diagram__item" style="opacity:0.75;"><span class="layers-diagram__num">3</span><span class="layers-diagram__label">Module</span><span class="layers-diagram__desc">재사용 가능한 컴포넌트</span></div>
+        <div class="layers-diagram__item" style="opacity:0.88;"><span class="layers-diagram__num">4</span><span class="layers-diagram__label">State</span><span class="layers-diagram__desc">상태 변경 (is- 접두사)</span></div>
+        <div class="layers-diagram__item"><span class="layers-diagram__num">5</span><span class="layers-diagram__label">Theme</span><span class="layers-diagram__desc">시각적 테마 오버라이드</span></div>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>핵심 개념</h2>
+      <div class="detail-section__text">
+        <p>SMACSS는 CSS 규칙을 5가지 유형으로 분류합니다. <strong>Base</strong>는 기본 HTML 요소 스타일(리셋, 타이포그래피). <strong>Layout</strong>은 주요 페이지 섹션(<code>l-header</code>, <code>l-sidebar</code>). <strong>Module</strong>은 재사용 가능한 컴포넌트. <strong>State</strong>는 모듈이나 레이아웃의 상태 변화(<code>.is-active</code>, <code>.is-hidden</code>). <strong>Theme</strong>는 색상과 폰트 같은 시각적 오버라이드입니다.</p>
+        <p>각 카테고리에는 네이밍 규칙이 있습니다: Layout은 <code>l-</code> 접두사, State는 <code>is-</code> 접두사를 사용합니다. 이 규칙으로 클래스 이름만 봐도 어떤 카테고리인지 즉시 알 수 있습니다.</p>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>강점과 한계</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">✓ 강점</h3>
+          <ul class="pros-cons__list"><li>유연한 분류 시스템</li><li>좋은 문서화 접근법</li><li>기존 CSS와 호환</li><li>접두사로 네이밍 충돌 방지</li><li>점진적 도입 가능</li></ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">✗ 한계</h3>
+          <ul class="pros-cons__list"><li>카테고리 겹침 (Module vs Layout)</li><li>BEM보다 덜 엄격</li><li>State 클래스 증식 가능</li><li>Theme 레이어 실제로 잘 안 쓰임</li><li>분류 학습에 시간 필요</li></ul>
+        </div>
+      </div>
+      <div class="best-for"><h3 class="best-for__title">적합한 상황</h3><p class="best-for__text">엄격한 네이밍 없이 체계적인 CSS 구성이 필요한 중대형 프로젝트에 적합합니다.</p></div>
+    </section>
+    <nav class="method-nav">
+      <a href="../oocss/" class="method-nav__link"><span class="method-nav__label">← 이전</span><span class="method-nav__name">OOCSS</span></a>
+      <a href="../itcss/" class="method-nav__link method-nav__link--next"><span class="method-nav__label">다음 →</span><span class="method-nav__name">ITCSS</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><p>디자인 시스템 방법론 — 13가지 접근법을 시각적으로 안내합니다.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+</body>
+</html>

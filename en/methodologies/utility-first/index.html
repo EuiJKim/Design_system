@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Utility-First CSS — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #06B6D4; --method-accent-rgb: 6, 182, 212; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background:var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+  <nav class="nav">
+    <a href="../../" class="nav__logo"><span class="nav__logo-icon" aria-hidden="true">DS</span><span>DS Methods</span></a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/utility-first/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">CSS Architecture</span>
+        <span class="detail-tag">2017</span>
+      </div>
+      <h1 class="detail-hero__title">Utility-First CSS</h1>
+      <p class="detail-hero__subtitle">Compose styles from small, single-purpose utility classes — rapid development with built-in design constraints.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Author</span><span class="detail-stat__value">Adam Wathan</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Year</span><span class="detail-stat__value">2017</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">Functional CSS</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">Low</span></div>
+      </div>
+    </section>
+
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;max-width:400px;width:100%;">
+        <p style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;">Utility classes compose into components</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">flex</span>
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">items-center</span>
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">gap-4</span>
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">p-6</span>
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">bg-white</span>
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">rounded-xl</span>
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">shadow-md</span>
+        </div>
+        <div style="font-size:24px;color:var(--muted);">↓</div>
+        <div style="padding:16px 24px;border:2px solid var(--method-accent);border-radius:12px;font-weight:600;color:var(--method-accent);">Styled Component</div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p>Utility-First CSS flips traditional CSS methodology on its head. Instead of writing custom semantic classes with dedicated CSS rules, you compose styles directly in HTML using small, single-purpose utility classes. Each class does exactly one thing: <code>flex</code> sets display to flex, <code>p-4</code> adds padding, <code>text-center</code> centers text.</p>
+        <p>The key insight is that <strong>design constraints are built into the system</strong>. You can only use predefined spacing values (4, 8, 12, 16...), colors from a curated palette, and font sizes from a type scale. This eliminates arbitrary values and ensures visual consistency without a separate design token file.</p>
+        <p>Tailwind CSS popularized this approach, proving it scales well with techniques like PurgeCSS (removing unused utilities) and @apply (extracting utility patterns into components when repetition becomes excessive).</p>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚡</span>Live Demo</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>Traditional CSS vs Utility-First</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">Toggle Source</button>
+        </div>
+        <div class="live-demo__preview">
+          <div style="display:flex;gap:24px;flex-wrap:wrap;">
+            <div>
+              <p style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">Utility-First approach</p>
+              <div style="display:flex;align-items:center;gap:12px;padding:16px;background:var(--bg-elevated);border:1px solid var(--line);border-radius:12px;max-width:300px;">
+                <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(6,182,212,0.4),rgba(6,182,212,0.1));flex-shrink:0;"></div>
+                <div>
+                  <p style="font-size:15px;font-weight:600;">Jane Cooper</p>
+                  <p style="font-size:13px;color:var(--muted);">UX Designer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">&lt;!-- Utility-First: styles in the markup --&gt;</span>
+<span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"flex items-center gap-3 p-4
+     bg-white border rounded-xl"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;img</span> <span class="code-attr">class</span>=<span class="code-str">"w-12 h-12 rounded-full"</span> /&gt;
+  <span class="code-tag">&lt;div&gt;</span>
+    <span class="code-tag">&lt;p</span> <span class="code-attr">class</span>=<span class="code-str">"text-sm font-semibold"</span><span class="code-tag">&gt;</span>Jane<span class="code-tag">&lt;/p&gt;</span>
+    <span class="code-tag">&lt;p</span> <span class="code-attr">class</span>=<span class="code-str">"text-xs text-gray-500"</span><span class="code-tag">&gt;</span>UX Designer<span class="code-tag">&lt;/p&gt;</span>
+  <span class="code-tag">&lt;/div&gt;</span>
+<span class="code-tag">&lt;/div&gt;</span>
+
+<span class="code-cm">&lt;!-- Traditional: separate CSS file needed --&gt;</span>
+<span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"user-card"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;img</span> <span class="code-attr">class</span>=<span class="code-str">"user-card__avatar"</span> /&gt;
+  <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"user-card__info"</span><span class="code-tag">&gt;</span>...<span class="code-tag">&lt;/div&gt;</span>
+<span class="code-tag">&lt;/div&gt;</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">✓ Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Fastest development speed — no context switching to CSS files</li>
+            <li>Built-in design constraints ensure consistency</li>
+            <li>No naming decisions needed</li>
+            <li>Tiny production CSS with purging</li>
+            <li>Changes don't cause side effects elsewhere</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">✗ Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>HTML becomes verbose with many classes</li>
+            <li>Long class strings are hard to read</li>
+            <li>Need to memorize utility names</li>
+            <li>Not a true separation of concerns</li>
+            <li>Refactoring requires touching every HTML file</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Rapid prototyping and production development where speed matters. Ideal for teams wanting built-in design consistency without maintaining separate CSS files.</p>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">📝</span>Implementation</h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this,'code-util')">Utility Classes</button>
+          <button class="code-tab" onclick="switchTab(this,'code-extract')">Extracting Components</button>
+        </div>
+        <pre class="code-block" id="code-util"><code><span class="code-cm">/* Core utility classes */</span>
+<span class="code-sel">.flex</span>        { <span class="code-kw">display</span>: <span class="code-val">flex</span>; }
+<span class="code-sel">.grid</span>        { <span class="code-kw">display</span>: <span class="code-val">grid</span>; }
+<span class="code-sel">.items-center</span>{ <span class="code-kw">align-items</span>: <span class="code-val">center</span>; }
+<span class="code-sel">.gap-2</span>       { <span class="code-kw">gap</span>: <span class="code-val">8px</span>; }
+<span class="code-sel">.gap-4</span>       { <span class="code-kw">gap</span>: <span class="code-val">16px</span>; }
+<span class="code-sel">.p-4</span>         { <span class="code-kw">padding</span>: <span class="code-val">16px</span>; }
+<span class="code-sel">.p-6</span>         { <span class="code-kw">padding</span>: <span class="code-val">24px</span>; }
+<span class="code-sel">.rounded-lg</span>  { <span class="code-kw">border-radius</span>: <span class="code-val">12px</span>; }
+<span class="code-sel">.text-sm</span>     { <span class="code-kw">font-size</span>: <span class="code-val">0.875rem</span>; }
+<span class="code-sel">.font-bold</span>   { <span class="code-kw">font-weight</span>: <span class="code-val">700</span>; }
+<span class="code-sel">.bg-blue-500</span> { <span class="code-kw">background</span>: <span class="code-val">#3b82f6</span>; }
+<span class="code-sel">.text-white</span>  { <span class="code-kw">color</span>: <span class="code-val">#fff</span>; }
+
+<span class="code-cm">/* Responsive: prefix with breakpoint */</span>
+<span class="code-sel">.md\:flex</span>    { }  <span class="code-cm">/* flex at 768px+ */</span>
+<span class="code-sel">.lg\:grid-cols-3</span> { }  <span class="code-cm">/* 3 cols at 1024px+ */</span>
+
+<span class="code-cm">/* State: prefix with state */</span>
+<span class="code-sel">.hover\:bg-blue-600:hover</span> { <span class="code-kw">background</span>: <span class="code-val">#2563eb</span>; }</code></pre>
+        <pre class="code-block" id="code-extract" hidden><code><span class="code-cm">/* When repetition is excessive, extract: */</span>
+
+<span class="code-cm">/* Before: repeated in 20 places */</span>
+<span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"px-4 py-2 bg-blue-500 text-white
+  rounded-lg font-semibold hover:bg-blue-600"</span><span class="code-tag">&gt;</span>
+
+<span class="code-cm">/* After: extract with @apply */</span>
+<span class="code-sel">.btn-primary</span> {
+  <span class="code-kw">@apply</span> <span class="code-val">px-4 py-2 bg-blue-500 text-white
+    rounded-lg font-semibold hover:bg-blue-600</span>;
+}
+
+<span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"btn-primary"</span><span class="code-tag">&gt;</span>
+
+<span class="code-cm">/* Or use component abstraction (React) */</span>
+<span class="code-kw">function</span> <span class="code-fn">Button</span>({ children }) {
+  <span class="code-kw">return</span> (
+    <span class="code-tag">&lt;button</span> <span class="code-attr">className</span>=<span class="code-str">"px-4 py-2 bg-blue-500
+      text-white rounded-lg font-semibold"</span><span class="code-tag">&gt;</span>
+      {children}
+    <span class="code-tag">&lt;/button&gt;</span>
+  );
+}</code></pre>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../component-driven/" class="method-nav__link"><span class="method-nav__label">← Previous</span><span class="method-nav__name">Component-Driven</span></a>
+      <a href="../bpm-abem/" class="method-nav__link method-nav__link--next"><span class="method-nav__label">Next →</span><span class="method-nav__name">BPM / ABEM</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><p>Design System Methodologies — A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+  <script>function switchTab(b,t){b.closest('.code-section').querySelectorAll('.code-tab').forEach(function(x){x.classList.remove('code-tab--active')});b.classList.add('code-tab--active');b.closest('.code-section').querySelectorAll('.code-block').forEach(function(x){x.hidden=x.id!==t})}</script>
+</body>
+</html>

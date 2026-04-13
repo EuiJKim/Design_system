@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Component-Driven Development — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #FF9800; --method-accent-rgb: 255, 152, 0; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS Methods</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/component-driven/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">&#9684;</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">&larr; All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">Component Workflow</span>
+        <span class="detail-tag">Storybook</span>
+      </div>
+      <h1 class="detail-hero__title">Component-Driven Development</h1>
+      <p class="detail-hero__subtitle">Build UIs bottom-up — develop components in isolation with documented stories for every state.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Origin</span><span class="detail-stat__value">Storybook / Chromatic</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">Component Workflow</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">Low-Moderate</span></div>
+      </div>
+    </section>
+
+    <!-- Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display: flex; gap: 16px; align-items: flex-end; justify-content: center; flex-wrap: wrap; padding: 20px 0;">
+        <div style="text-align: center;">
+          <div style="width: 80px; height: 60px; border: 3px solid rgba(255,152,0,0.4); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+            <span style="font-size: 24px;">&#9632;</span>
+          </div>
+          <code style="font-size: 13px; font-weight: 700;">Atoms</code>
+          <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Button, Input, Icon</div>
+        </div>
+        <div style="font-size: 24px; color: var(--method-accent); align-self: center;">&rarr;</div>
+        <div style="text-align: center;">
+          <div style="width: 110px; height: 80px; border: 3px solid rgba(255,152,0,0.6); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; gap: 4px;">
+            <span style="font-size: 18px;">&#9632;</span>
+            <span style="font-size: 18px;">&#9632;</span>
+          </div>
+          <code style="font-size: 13px; font-weight: 700;">Composites</code>
+          <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Card, Form, Nav</div>
+        </div>
+        <div style="font-size: 24px; color: var(--method-accent); align-self: center;">&rarr;</div>
+        <div style="text-align: center;">
+          <div style="width: 140px; height: 100px; border: 3px solid rgba(255,152,0,0.8); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; gap: 6px; flex-wrap: wrap; padding: 8px;">
+            <span style="font-size: 14px;">&#9632;</span>
+            <span style="font-size: 14px;">&#9632;</span>
+            <span style="font-size: 14px;">&#9632;</span>
+            <span style="font-size: 14px;">&#9632;</span>
+          </div>
+          <code style="font-size: 13px; font-weight: 700;">Pages</code>
+          <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Full compositions</div>
+        </div>
+        <div style="font-size: 24px; color: var(--method-accent); align-self: center;">&rarr;</div>
+        <div style="text-align: center;">
+          <div style="width: 100px; height: 100px; border: 3px solid var(--method-accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; background: rgba(255,152,0,0.08);">
+            <span style="font-size: 28px;">&#128214;</span>
+          </div>
+          <code style="font-size: 13px; font-weight: 700; color: var(--method-accent);">Stories / Docs</code>
+          <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Living documentation</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128161;</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p>Component-Driven Development (CDD) builds interfaces starting from the smallest components, working up to full pages. Instead of building top-down (page layout first, then filling in details), CDD starts with atoms like buttons and inputs, composes them into cards and forms, and assembles those into complete pages.</p>
+        <p>Each component is developed <strong>in isolation</strong> using tools like Storybook. A "story" documents a specific state of a component — default, loading, error, empty, disabled, hover. This creates a <strong>living component library</strong> that serves simultaneously as documentation, testing ground, and development environment.</p>
+        <p>The key benefit is that every possible state is visible and testable before a component ever touches a real page. Visual regression testing tools like Chromatic can then screenshot every story on every commit, catching unintended UI changes automatically.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9889;</span>Live Demo</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>Component States (like a Storybook panel)</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">Toggle Source</button>
+        </div>
+        <div class="live-demo__preview">
+          <style>
+            .demo-states { display: flex; gap: 16px; flex-wrap: wrap; }
+            .demo-state { text-align: center; }
+            .demo-state__label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+            .demo-btn { padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; border: none; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+            .demo-btn--default { background: var(--method-accent); color: #fff; }
+            .demo-btn--default:hover { background: #F57C00; }
+            .demo-btn--hover { background: #F57C00; color: #fff; box-shadow: 0 4px 12px rgba(255,152,0,0.3); }
+            .demo-btn--disabled { background: var(--line); color: var(--muted); cursor: not-allowed; opacity: 0.6; }
+            .demo-btn--loading { background: var(--method-accent); color: #fff; position: relative; pointer-events: none; }
+            .demo-btn--loading::after { content: ''; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; display: inline-block; margin-left: 8px; vertical-align: middle; animation: demo-spin 0.8s linear infinite; }
+            @keyframes demo-spin { to { transform: rotate(360deg); } }
+          </style>
+          <div class="demo-states">
+            <div class="demo-state">
+              <div class="demo-state__label">Default</div>
+              <button class="demo-btn demo-btn--default">Submit</button>
+            </div>
+            <div class="demo-state">
+              <div class="demo-state__label">Hover</div>
+              <button class="demo-btn demo-btn--hover">Submit</button>
+            </div>
+            <div class="demo-state">
+              <div class="demo-state__label">Disabled</div>
+              <button class="demo-btn demo-btn--disabled" disabled>Submit</button>
+            </div>
+            <div class="demo-state">
+              <div class="demo-state__label">Loading</div>
+              <button class="demo-btn demo-btn--loading">Saving</button>
+            </div>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">/* Each state becomes a "story" in Storybook */</span>
+
+<span class="code-cm">/* Default */</span>
+<span class="code-sel">.btn</span> {
+  <span class="code-kw">background</span>: <span class="code-val">#FF9800</span>;
+  <span class="code-kw">color</span>: <span class="code-val">#fff</span>;
+  <span class="code-kw">padding</span>: <span class="code-val">10px 24px</span>;
+  <span class="code-kw">border-radius</span>: <span class="code-val">8px</span>;
+}
+
+<span class="code-cm">/* Hover state */</span>
+<span class="code-sel">.btn:hover</span> {
+  <span class="code-kw">background</span>: <span class="code-val">#F57C00</span>;
+  <span class="code-kw">box-shadow</span>: <span class="code-val">0 4px 12px rgba(255,152,0,0.3)</span>;
+}
+
+<span class="code-cm">/* Disabled state */</span>
+<span class="code-sel">.btn:disabled</span> {
+  <span class="code-kw">opacity</span>: <span class="code-val">0.6</span>;
+  <span class="code-kw">cursor</span>: <span class="code-val">not-allowed</span>;
+}
+
+<span class="code-cm">/* Loading state */</span>
+<span class="code-sel">.btn--loading::after</span> {
+  <span class="code-kw">content</span>: <span class="code-val">''</span>;
+  <span class="code-kw">border</span>: <span class="code-val">2px solid rgba(255,255,255,0.3)</span>;
+  <span class="code-kw">border-top-color</span>: <span class="code-val">#fff</span>;
+  <span class="code-kw">animation</span>: <span class="code-val">spin 0.8s linear infinite</span>;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pros/Cons -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9878;&#65039;</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">&#10003; Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Living documentation — always up to date with actual code</li>
+            <li>Visual regression testing catches unintended UI changes</li>
+            <li>Faster development: build once, compose everywhere</li>
+            <li>Component isolation prevents side effects and style leaks</li>
+            <li>Excellent for team collaboration — shared visual language</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">&#10007; Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>Setup overhead — Storybook configuration can be complex</li>
+            <li>Story maintenance burden: stories must be kept current</li>
+            <li>Stories can drift from actual usage in the application</li>
+            <li>Not a CSS methodology — complements rather than replaces naming conventions</li>
+            <li>Requires buy-in from entire team to be effective</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Teams building component libraries, design system documentation, and visual QA workflows. Especially powerful when combined with visual regression testing and design handoff tools.</p>
+      </div>
+    </section>
+
+    <!-- Code -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128221;</span>Implementation</h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-story')">Storybook Story</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-component')">Component</button>
+        </div>
+        <pre class="code-block" id="code-story"><code><span class="code-cm">// Button.stories.js — Vanilla JS / HTML format</span>
+
+<span class="code-kw">export default</span> {
+  <span class="code-val">title</span>: <span class="code-str">'Components/Button'</span>,
+  <span class="code-val">argTypes</span>: {
+    <span class="code-val">label</span>:    { <span class="code-val">control</span>: <span class="code-str">'text'</span> },
+    <span class="code-val">variant</span>:  { <span class="code-val">control</span>: { <span class="code-val">type</span>: <span class="code-str">'select'</span> },
+                <span class="code-val">options</span>: [<span class="code-str">'primary'</span>, <span class="code-str">'secondary'</span>] },
+    <span class="code-val">disabled</span>: { <span class="code-val">control</span>: <span class="code-str">'boolean'</span> },
+    <span class="code-val">loading</span>:  { <span class="code-val">control</span>: <span class="code-str">'boolean'</span> },
+  },
+};
+
+<span class="code-cm">// Each export = one story (one documented state)</span>
+<span class="code-kw">export const</span> <span class="code-val">Default</span> = {
+  <span class="code-val">args</span>: { <span class="code-val">label</span>: <span class="code-str">'Submit'</span>, <span class="code-val">variant</span>: <span class="code-str">'primary'</span> },
+};
+
+<span class="code-kw">export const</span> <span class="code-val">Disabled</span> = {
+  <span class="code-val">args</span>: { <span class="code-val">label</span>: <span class="code-str">'Submit'</span>, <span class="code-val">disabled</span>: <span class="code-kw">true</span> },
+};
+
+<span class="code-kw">export const</span> <span class="code-val">Loading</span> = {
+  <span class="code-val">args</span>: { <span class="code-val">label</span>: <span class="code-str">'Saving...'</span>, <span class="code-val">loading</span>: <span class="code-kw">true</span> },
+};
+
+<span class="code-kw">export const</span> <span class="code-val">Secondary</span> = {
+  <span class="code-val">args</span>: { <span class="code-val">label</span>: <span class="code-str">'Cancel'</span>, <span class="code-val">variant</span>: <span class="code-str">'secondary'</span> },
+};</code></pre>
+        <pre class="code-block" id="code-component" hidden><code><span class="code-cm">// Button.js — Vanilla component</span>
+
+<span class="code-kw">export function</span> <span class="code-val">createButton</span>({
+  label = <span class="code-str">'Button'</span>,
+  variant = <span class="code-str">'primary'</span>,
+  disabled = <span class="code-kw">false</span>,
+  loading = <span class="code-kw">false</span>,
+} = {}) {
+  <span class="code-kw">const</span> btn = document.<span class="code-val">createElement</span>(<span class="code-str">'button'</span>);
+
+  btn.<span class="code-val">className</span> = [
+    <span class="code-str">'btn'</span>,
+    <span class="code-str">`btn--${variant}`</span>,
+    loading &amp;&amp; <span class="code-str">'btn--loading'</span>,
+  ].<span class="code-val">filter</span>(Boolean).<span class="code-val">join</span>(<span class="code-str">' '</span>);
+
+  btn.<span class="code-val">textContent</span> = label;
+  btn.<span class="code-val">disabled</span> = disabled || loading;
+
+  <span class="code-kw">return</span> btn;
+}
+
+<span class="code-cm">/* CSS */</span>
+<span class="code-sel">.btn</span>             { <span class="code-kw">padding</span>: <span class="code-val">10px 24px</span>; <span class="code-kw">border-radius</span>: <span class="code-val">8px</span>; }
+<span class="code-sel">.btn--primary</span>    { <span class="code-kw">background</span>: <span class="code-val">#FF9800</span>; <span class="code-kw">color</span>: <span class="code-val">#fff</span>; }
+<span class="code-sel">.btn--secondary</span>  { <span class="code-kw">background</span>: <span class="code-val">transparent</span>; <span class="code-kw">border</span>: <span class="code-val">2px solid #FF9800</span>; }
+<span class="code-sel">.btn:disabled</span>    { <span class="code-kw">opacity</span>: <span class="code-val">0.6</span>; <span class="code-kw">cursor</span>: <span class="code-val">not-allowed</span>; }
+<span class="code-sel">.btn--loading</span>    { <span class="code-kw">pointer-events</span>: <span class="code-val">none</span>; }</code></pre>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../feature-sliced/" class="method-nav__link">
+        <span class="method-nav__label">&larr; Previous</span>
+        <span class="method-nav__name">Feature-Sliced Design</span>
+      </a>
+      <a href="../utility-first/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">Next &rarr;</span>
+        <span class="method-nav__name">Utility-First CSS</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer"><p>Design System Methodologies — A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) { t.classList.remove('code-tab--active'); });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) { b.hidden = b.id !== targetId; });
+    }
+  </script>
+</body>
+</html>

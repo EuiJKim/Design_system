@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System Methodologies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f;
+      --ink: #f0f0ec;
+      --muted: #8a8a9a;
+      --line: #1e1e2e;
+      --accent: #6366F1;
+      --accent-rgb: 99, 102, 241;
+      color-scheme: dark;
+    }
+    html.light {
+      --bg: #f8f8fc;
+      --ink: #111118;
+      --muted: #64648a;
+      --line: #e0e0ea;
+      color-scheme: light;
+    }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .splash {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Aurora */
+    .aurora {
+      position: fixed; inset: -60%;
+      z-index: 0; pointer-events: none; opacity: 0.12;
+    }
+    html.light .aurora { opacity: 0.06; }
+    .aurora__blob {
+      position: absolute; border-radius: 50%; filter: blur(80px);
+      animation: af 12s ease-in-out infinite alternate;
+    }
+    .aurora__blob--1 { width: 40%; height: 40%; top: 20%; left: 15%; background: #6366F1; }
+    .aurora__blob--2 { width: 35%; height: 35%; top: 50%; left: 55%; background: #EC4899; animation-delay: -4s; }
+    .aurora__blob--3 { width: 30%; height: 30%; top: 30%; left: 70%; background: #06B6D4; animation-delay: -8s; }
+    @keyframes af { to { transform: translate(30px, -20px) scale(1.1); } }
+
+    .splash__content {
+      position: relative; z-index: 1;
+      text-align: center;
+      animation: fadeUp 0.8s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .splash__icon {
+      width: 64px; height: 64px;
+      background: var(--accent);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 32px;
+      font-size: 28px; color: #fff; font-weight: 700;
+    }
+
+    .splash__title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .splash__subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 48px;
+      max-width: 480px;
+    }
+
+    .splash__langs {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .splash__lang-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 24px 48px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      min-width: 180px;
+    }
+    .splash__lang-btn:hover {
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.12);
+    }
+    .splash__lang-flag {
+      font-size: 2rem;
+    }
+    .splash__lang-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .splash__auto {
+      margin-top: 32px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .splash__auto a {
+      color: var(--accent);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <div class="splash">
+    <div class="splash__content">
+      <div class="splash__icon" aria-hidden="true">DS</div>
+      <h1 class="splash__title">Design System<br>Methodologies</h1>
+      <p class="splash__subtitle">13가지 디자인 시스템 방법론을 시각적으로 배워보세요<br>A visual guide to 13 design system approaches</p>
+
+      <div class="splash__langs">
+        <a href="./ko/" class="splash__lang-btn" onclick="saveLang('ko')">
+          <span class="splash__lang-flag">🇰🇷</span>
+          한국어
+          <span class="splash__lang-sub">Korean</span>
+        </a>
+        <a href="./en/" class="splash__lang-btn" onclick="saveLang('en')">
+          <span class="splash__lang-flag">🇬🇧</span>
+          English
+          <span class="splash__lang-sub">영어</span>
+        </a>
+      </div>
+
+      <p class="splash__auto">
+        <a onclick="detectAndRedirect()">자동 감지로 이동 / Auto-detect language</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="./assets/i18n.js"></script>
+</body>
+</html>

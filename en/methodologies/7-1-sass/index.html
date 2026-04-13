@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>7-1 SASS Pattern — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #E91E63; --method-accent-rgb: 233, 30, 99; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS Methods</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/7-1-sass/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">&#9684;</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">&larr; All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">File Organization</span>
+        <span class="detail-tag">SASS/SCSS</span>
+      </div>
+      <h1 class="detail-hero__title">7-1 SASS Pattern</h1>
+      <p class="detail-hero__subtitle">Seven directories, one main file — a proven SASS/SCSS organization pattern for large-scale projects.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Author</span><span class="detail-stat__value">Hugo Giraudel</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">File Organization</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">Low</span></div>
+      </div>
+    </section>
+
+    <!-- Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin: 0 auto;">
+        <div style="font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">7 Folders + 1 Main File</div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--method-accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">1</div>
+          <div style="flex: 1; border: 2px solid var(--method-accent); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+            <code style="font-weight: 700; font-size: 14px;">abstracts/</code>
+            <span style="font-size: 11px; color: var(--muted);">variables, mixins, functions</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--method-accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">2</div>
+          <div style="flex: 1; border: 2px solid rgba(233,30,99,0.7); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+            <code style="font-weight: 700; font-size: 14px;">vendors/</code>
+            <span style="font-size: 11px; color: var(--muted);">third-party CSS (normalize, etc.)</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--method-accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">3</div>
+          <div style="flex: 1; border: 2px solid rgba(233,30,99,0.6); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+            <code style="font-weight: 700; font-size: 14px;">base/</code>
+            <span style="font-size: 11px; color: var(--muted);">resets, typography, animations</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--method-accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">4</div>
+          <div style="flex: 1; border: 2px solid rgba(233,30,99,0.5); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+            <code style="font-weight: 700; font-size: 14px;">layout/</code>
+            <span style="font-size: 11px; color: var(--muted);">grid, nav, header, footer</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--method-accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">5</div>
+          <div style="flex: 1; border: 2px solid rgba(233,30,99,0.4); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+            <code style="font-weight: 700; font-size: 14px;">components/</code>
+            <span style="font-size: 11px; color: var(--muted);">buttons, cards, modals</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--method-accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">6</div>
+          <div style="flex: 1; border: 2px solid rgba(233,30,99,0.35); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+            <code style="font-weight: 700; font-size: 14px;">pages/</code>
+            <span style="font-size: 11px; color: var(--muted);">page-specific styles</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--method-accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">7</div>
+          <div style="flex: 1; border: 2px solid rgba(233,30,99,0.3); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+            <code style="font-weight: 700; font-size: 14px;">themes/</code>
+            <span style="font-size: 11px; color: var(--muted);">theme variants (dark, admin)</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-top: 8px;">
+          <div style="width: 28px; height: 28px; border-radius: 8px; background: rgba(233,30,99,0.15); color: var(--method-accent); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0; border: 2px solid var(--method-accent);">+</div>
+          <div style="flex: 1; border: 3px solid var(--method-accent); border-radius: 10px; padding: 10px 14px; background: rgba(233,30,99,0.06); display: flex; justify-content: space-between; align-items: center;">
+            <code style="font-weight: 700; font-size: 14px; color: var(--method-accent);">main.scss</code>
+            <span style="font-size: 11px; color: var(--muted);">imports all 7 folders</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128161;</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p>The 7-1 Pattern splits your SASS codebase into seven thematic folders, all imported through a single <code>main.scss</code> entry point. This creates a clear, predictable file structure that any developer can navigate instantly.</p>
+        <p>The seven folders each have a distinct responsibility: <strong>abstracts/</strong> holds variables, mixins, and functions (no actual CSS output). <strong>vendors/</strong> contains third-party stylesheets. <strong>base/</strong> covers resets and typography foundations. <strong>layout/</strong> handles structural elements like grids, navbars, headers, and footers. <strong>components/</strong> contains reusable UI pieces like buttons, cards, and modals. <strong>pages/</strong> holds styles unique to specific pages. <strong>themes/</strong> manages visual variants like dark mode or admin themes.</p>
+        <p>Import order matters. Abstracts must come first (so variables and mixins are available to everything else), followed by vendors, base, layout, components, pages, and finally themes. This ensures proper cascade and override behavior.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9889;</span>Live Demo</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>main.scss Entry Point</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">Toggle Source</button>
+        </div>
+        <div class="live-demo__preview">
+          <style>
+            .demo-tree { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; line-height: 2; }
+            .demo-tree__folder { color: var(--method-accent); font-weight: 700; }
+            .demo-tree__file { color: var(--muted); padding-left: 24px; }
+            .demo-tree__main { color: var(--ink); font-weight: 700; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+          </style>
+          <div class="demo-tree">
+            <div><span class="demo-tree__folder">sass/</span></div>
+            <div class="demo-tree__file">abstracts/ <span style="color:var(--muted);opacity:.6;">_variables.scss, _mixins.scss</span></div>
+            <div class="demo-tree__file">vendors/ <span style="color:var(--muted);opacity:.6;">_normalize.scss</span></div>
+            <div class="demo-tree__file">base/ <span style="color:var(--muted);opacity:.6;">_reset.scss, _typography.scss</span></div>
+            <div class="demo-tree__file">layout/ <span style="color:var(--muted);opacity:.6;">_grid.scss, _header.scss, _footer.scss</span></div>
+            <div class="demo-tree__file">components/ <span style="color:var(--muted);opacity:.6;">_button.scss, _card.scss, _modal.scss</span></div>
+            <div class="demo-tree__file">pages/ <span style="color:var(--muted);opacity:.6;">_home.scss, _about.scss</span></div>
+            <div class="demo-tree__file">themes/ <span style="color:var(--muted);opacity:.6;">_dark.scss, _admin.scss</span></div>
+            <div class="demo-tree__main">main.scss <span style="color:var(--method-accent);">&larr; single entry point</span></div>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">// main.scss — The single entry point</span>
+<span class="code-cm">// Import order matters!</span>
+
+<span class="code-cm">// 1. Abstracts (no CSS output)</span>
+<span class="code-kw">@use</span> <span class="code-str">'abstracts/variables'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'abstracts/mixins'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'abstracts/functions'</span>;
+
+<span class="code-cm">// 2. Vendors</span>
+<span class="code-kw">@use</span> <span class="code-str">'vendors/normalize'</span>;
+
+<span class="code-cm">// 3. Base</span>
+<span class="code-kw">@use</span> <span class="code-str">'base/reset'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'base/typography'</span>;
+
+<span class="code-cm">// 4. Layout</span>
+<span class="code-kw">@use</span> <span class="code-str">'layout/grid'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'layout/header'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'layout/footer'</span>;
+
+<span class="code-cm">// 5. Components</span>
+<span class="code-kw">@use</span> <span class="code-str">'components/button'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'components/card'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'components/modal'</span>;
+
+<span class="code-cm">// 6. Pages</span>
+<span class="code-kw">@use</span> <span class="code-str">'pages/home'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'pages/about'</span>;
+
+<span class="code-cm">// 7. Themes</span>
+<span class="code-kw">@use</span> <span class="code-str">'themes/dark'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'themes/admin'</span>;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pros/Cons -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9878;&#65039;</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">&#10003; Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Clear file organization — every style has a predictable home</li>
+            <li>Easy to find styles: folder names map directly to concerns</li>
+            <li>Works with any SASS/SCSS project regardless of framework</li>
+            <li>Strong separation of concerns between layers</li>
+            <li>Team-friendly: new developers know where to add styles immediately</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">&#10007; Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>Requires SASS/SCSS preprocessor — not applicable to plain CSS</li>
+            <li>Can feel heavy and over-engineered for small projects</li>
+            <li>Some folders may stay empty depending on project needs</li>
+            <li>Import order must be maintained carefully to avoid bugs</li>
+            <li>Doesn't solve naming conflicts within or across folders</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Large SASS/SCSS projects needing clear file organization. Works best when combined with a naming convention like BEM to prevent class conflicts across folders.</p>
+      </div>
+    </section>
+
+    <!-- Code -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128221;</span>Implementation</h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-main')">main.scss</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-folders')">Folder Contents</button>
+        </div>
+        <pre class="code-block" id="code-main"><code><span class="code-cm">// main.scss</span>
+<span class="code-cm">// The ONLY file that gets compiled to CSS</span>
+
+<span class="code-kw">@use</span> <span class="code-str">'abstracts/variables'</span> <span class="code-kw">as</span> *;
+<span class="code-kw">@use</span> <span class="code-str">'abstracts/mixins'</span> <span class="code-kw">as</span> *;
+
+<span class="code-kw">@use</span> <span class="code-str">'vendors/normalize'</span>;
+
+<span class="code-kw">@use</span> <span class="code-str">'base/reset'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'base/typography'</span>;
+
+<span class="code-kw">@use</span> <span class="code-str">'layout/grid'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'layout/header'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'layout/navigation'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'layout/footer'</span>;
+
+<span class="code-kw">@use</span> <span class="code-str">'components/button'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'components/card'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'components/modal'</span>;
+
+<span class="code-kw">@use</span> <span class="code-str">'pages/home'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'pages/about'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'pages/contact'</span>;
+
+<span class="code-kw">@use</span> <span class="code-str">'themes/dark'</span>;
+<span class="code-kw">@use</span> <span class="code-str">'themes/admin'</span>;</code></pre>
+        <pre class="code-block" id="code-folders" hidden><code><span class="code-cm">// abstracts/_variables.scss</span>
+<span class="code-sel">$primary</span>:    <span class="code-val">#E91E63</span>;
+<span class="code-sel">$font-stack</span>: <span class="code-val">'Inter', sans-serif</span>;
+<span class="code-sel">$radius</span>:     <span class="code-val">8px</span>;
+
+<span class="code-cm">// abstracts/_mixins.scss</span>
+<span class="code-kw">@mixin</span> <span class="code-sel">respond-to</span>(<span class="code-val">$breakpoint</span>) {
+  <span class="code-kw">@media</span> (min-width: $breakpoint) { <span class="code-kw">@content</span>; }
+}
+
+<span class="code-cm">// base/_reset.scss</span>
+*, *::before, *::after {
+  <span class="code-kw">box-sizing</span>: <span class="code-val">border-box</span>;
+  <span class="code-kw">margin</span>: <span class="code-val">0</span>;
+}
+
+<span class="code-cm">// components/_button.scss</span>
+<span class="code-sel">.btn</span> {
+  <span class="code-kw">padding</span>: <span class="code-val">8px 20px</span>;
+  <span class="code-kw">border-radius</span>: <span class="code-val">$radius</span>;
+  <span class="code-kw">background</span>: <span class="code-val">$primary</span>;
+  <span class="code-kw">color</span>: <span class="code-val">#fff</span>;
+}
+
+<span class="code-cm">// layout/_grid.scss</span>
+<span class="code-sel">.container</span> {
+  <span class="code-kw">max-width</span>: <span class="code-val">1200px</span>;
+  <span class="code-kw">margin</span>: <span class="code-val">0 auto</span>;
+  <span class="code-kw">padding</span>: <span class="code-val">0 16px</span>;
+}</code></pre>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../design-tokens/" class="method-nav__link">
+        <span class="method-nav__label">&larr; Previous</span>
+        <span class="method-nav__name">Design Tokens</span>
+      </a>
+      <a href="../feature-sliced/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">Next &rarr;</span>
+        <span class="method-nav__name">Feature-Sliced Design</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer"><p>Design System Methodologies — A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) { t.classList.remove('code-tab--active'); });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) { b.hidden = b.id !== targetId; });
+    }
+  </script>
+</body>
+</html>

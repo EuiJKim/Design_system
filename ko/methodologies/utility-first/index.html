@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Utility-First CSS — 디자인 시스템 방법론</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #06B6D4; --method-accent-rgb: 6, 182, 212; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 이동</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true"><div class="aurora__blob aurora__blob--1" style="background:var(--method-accent);"></div><div class="aurora__blob aurora__blob--2"></div><div class="aurora__blob aurora__blob--3"></div></div>
+  <nav class="nav"><a href="../../" class="nav__logo"><span class="nav__logo-icon" aria-hidden="true">DS</span><span>DS 방법론</span></a><div class="nav__actions"><div class="nav__lang-toggle"><span class="nav__lang-btn nav__lang-btn--active">KO</span><a href="../../../en/methodologies/utility-first/" class="nav__lang-btn" onclick="saveLang('en')">EN</a></div><button class="nav__theme-btn" onclick="toggleTheme()" aria-label="테마 전환">◐</button></div></nav>
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← 모든 방법론</a>
+      <div class="detail-hero__tags"><span class="detail-tag detail-tag--accent">CSS 아키텍처</span><span class="detail-tag">2017</span></div>
+      <h1 class="detail-hero__title">Utility-First CSS</h1>
+      <p class="detail-hero__subtitle">작은 단일 목적 유틸리티 클래스로 스타일을 구성 — 내장된 디자인 제약으로 빠르게 개발합니다.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">저자</span><span class="detail-stat__value">Adam Wathan</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">연도</span><span class="detail-stat__value">2017</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">카테고리</span><span class="detail-stat__value">함수형 CSS</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">복잡도</span><span class="detail-stat__value">낮음</span></div>
+      </div>
+    </section>
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;max-width:400px;width:100%;">
+        <p style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;">유틸리티 클래스가 컴포넌트를 구성</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">flex</span>
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">p-4</span>
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">bg-white</span>
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">rounded-xl</span>
+          <span style="padding:6px 12px;border-radius:6px;background:rgba(6,182,212,0.12);color:var(--method-accent);font-size:13px;font-family:var(--font-mono);font-weight:500;border:1px solid rgba(6,182,212,0.25);">shadow-md</span>
+        </div>
+        <div style="font-size:24px;color:var(--muted);">↓</div>
+        <div style="padding:16px 24px;border:2px solid var(--method-accent);border-radius:12px;font-weight:600;color:var(--method-accent);">스타일된 컴포넌트</div>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>핵심 개념</h2>
+      <div class="detail-section__text">
+        <p>Utility-First CSS는 전통적인 CSS 방법론을 뒤집습니다. 시멘틱 클래스에 커스텀 CSS를 작성하는 대신, HTML에서 직접 작은 유틸리티 클래스로 스타일을 구성합니다. 각 클래스는 정확히 하나의 일만 합니다.</p>
+        <p>핵심은 <strong>디자인 제약이 시스템에 내장</strong>되어 있다는 것입니다. 미리 정의된 간격 값, 큐레이팅된 색상 팔레트, 타입 스케일만 사용할 수 있어 임의의 값 없이 시각적 일관성을 보장합니다. Tailwind CSS가 이 접근법을 대중화했습니다.</p>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>강점과 한계</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--pro">✓ 강점</h3><ul class="pros-cons__list"><li>가장 빠른 개발 속도</li><li>내장된 디자인 제약으로 일관성 보장</li><li>네이밍 결정 불필요</li><li>퍼징으로 초소형 프로덕션 CSS</li><li>변경 시 다른 곳에 사이드 이펙트 없음</li></ul></div>
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--con">✗ 한계</h3><ul class="pros-cons__list"><li>많은 클래스로 HTML이 장황해짐</li><li>긴 클래스 문자열 읽기 어려움</li><li>유틸리티 이름 학습 필요</li><li>관심사의 진정한 분리가 아님</li><li>리팩토링 시 모든 HTML 파일 수정 필요</li></ul></div>
+      </div>
+      <div class="best-for"><h3 class="best-for__title">적합한 상황</h3><p class="best-for__text">빠른 프로토타이핑과 내장된 디자인 일관성을 원하는 팀에 적합합니다.</p></div>
+    </section>
+    <nav class="method-nav">
+      <a href="../component-driven/" class="method-nav__link"><span class="method-nav__label">← 이전</span><span class="method-nav__name">Component-Driven</span></a>
+      <a href="../bpm-abem/" class="method-nav__link method-nav__link--next"><span class="method-nav__label">다음 →</span><span class="method-nav__name">BPM / ABEM</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><p>디자인 시스템 방법론 — 13가지 접근법을 시각적으로 안내합니다.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+</body>
+</html>

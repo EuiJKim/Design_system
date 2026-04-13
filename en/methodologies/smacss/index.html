@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>SMACSS — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #9B59B6; --method-accent-rgb: 155, 89, 182; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS Methods</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/smacss/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">&#9684;</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">&larr; All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">CSS Categorization</span>
+        <span class="detail-tag">2011</span>
+      </div>
+      <h1 class="detail-hero__title">SMACSS</h1>
+      <p class="detail-hero__subtitle">Scalable and Modular Architecture for CSS &mdash; five categories for organizing stylesheets.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Author</span><span class="detail-stat__value">Jonathan Snook</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Year</span><span class="detail-stat__value">2011</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">CSS Categorization</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">Moderate</span></div>
+      </div>
+    </section>
+
+    <!-- Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 480px; margin: 0 auto;">
+        <div style="border: 3px solid var(--method-accent); border-radius: 12px; padding: 16px 24px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">Base</div>
+            <code style="font-size: 13px; color: var(--muted);">html, body, a, h1-h6</code>
+          </div>
+          <code style="font-size: 12px; color: var(--method-accent);">element selectors</code>
+        </div>
+        <div style="border: 3px solid rgba(155,89,182,0.75); border-radius: 12px; padding: 16px 24px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">Layout</div>
+            <code style="font-size: 13px; color: var(--muted);">.l-header, .l-sidebar</code>
+          </div>
+          <code style="font-size: 12px; color: var(--method-accent);">l- prefix</code>
+        </div>
+        <div style="border: 3px solid rgba(155,89,182,0.6); border-radius: 12px; padding: 16px 24px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">Module</div>
+            <code style="font-size: 13px; color: var(--muted);">.card, .modal, .nav</code>
+          </div>
+          <code style="font-size: 12px; color: var(--method-accent);">no prefix</code>
+        </div>
+        <div style="border: 3px solid rgba(155,89,182,0.45); border-radius: 12px; padding: 16px 24px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">State</div>
+            <code style="font-size: 13px; color: var(--muted);">.is-active, .is-hidden</code>
+          </div>
+          <code style="font-size: 12px; color: var(--method-accent);">is- prefix</code>
+        </div>
+        <div style="border: 3px solid rgba(155,89,182,0.3); border-radius: 12px; padding: 16px 24px; width: 100%; display: flex; justify-content: space-between; align-items: center; background: rgba(155,89,182,0.04);">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">Theme</div>
+            <code style="font-size: 13px; color: var(--muted);">.theme-dark, .theme-brand</code>
+          </div>
+          <code style="font-size: 12px; color: var(--method-accent);">theme- prefix</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128161;</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p>SMACSS (Scalable and Modular Architecture for CSS) is a style guide created by Jonathan Snook that categorizes CSS rules into five distinct types. Rather than prescribing strict naming rules, it provides a flexible framework for organizing stylesheets.</p>
+        <p><strong>Base</strong> rules are defaults for HTML elements &mdash; no classes, just element selectors. <strong>Layout</strong> rules divide the page into major sections (header, footer, sidebar) using the <code>l-</code> prefix. <strong>Module</strong> rules are the reusable, modular components that make up the majority of your CSS. <strong>State</strong> rules describe how modules or layouts look in a particular state, using the <code>is-</code> prefix (e.g., <code>.is-active</code>, <code>.is-collapsed</code>). <strong>Theme</strong> rules override other styles for cosmetic variations.</p>
+        <p>The key insight is that categorization creates predictability. When every developer on the team knows which category a rule belongs to, the codebase stays organized as it grows. The prefix conventions (<code>l-</code>, <code>is-</code>) make the purpose of any class instantly clear.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9889;</span>Live Demo</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>Module with State Changes</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">Toggle Source</button>
+        </div>
+        <div class="live-demo__preview">
+          <style>
+            .demo-tabs { display: flex; gap: 4px; background: var(--bg-elevated); padding: 4px; border-radius: 10px; border: 1px solid var(--line); max-width: 360px; }
+            .demo-tabs__item { padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; border: none; background: none; transition: all 0.2s; flex: 1; text-align: center; }
+            .demo-tabs__item:hover { color: var(--ink); }
+            .demo-tabs__item.is-active { background: var(--method-accent); color: #fff; box-shadow: 0 2px 8px rgba(155,89,182,0.3); }
+            .demo-panel { padding: 16px; border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; max-width: 360px; font-size: 13px; color: var(--muted); background: var(--bg-elevated); }
+            .demo-panel.is-hidden { display: none; }
+          </style>
+          <div>
+            <p style="font-size: 11px; color: var(--muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Click tabs to toggle <code>is-active</code> / <code>is-hidden</code> states</p>
+            <div class="demo-tabs" id="smacss-tabs">
+              <button class="demo-tabs__item is-active" onclick="smacssTab(0)">Overview</button>
+              <button class="demo-tabs__item" onclick="smacssTab(1)">Details</button>
+              <button class="demo-tabs__item" onclick="smacssTab(2)">Settings</button>
+            </div>
+            <div class="demo-panel" id="smacss-panel-0">Overview content &mdash; the default visible panel using the module pattern.</div>
+            <div class="demo-panel is-hidden" id="smacss-panel-1">Details content &mdash; shown when its tab gets the <code>.is-active</code> state.</div>
+            <div class="demo-panel is-hidden" id="smacss-panel-2">Settings content &mdash; state classes control visibility, not new components.</div>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">/* Module — the tab component */</span>
+<span class="code-sel">.tabs</span>        { <span class="code-kw">display</span>: <span class="code-val">flex</span>; <span class="code-kw">gap</span>: <span class="code-val">4px</span>; }
+<span class="code-sel">.tabs__item</span>  { <span class="code-kw">padding</span>: <span class="code-val">10px 20px</span>; <span class="code-kw">color</span>: <span class="code-val">#666</span>; }
+
+<span class="code-cm">/* State — changes appearance */</span>
+<span class="code-sel">.tabs__item.is-active</span> {
+  <span class="code-kw">background</span>: <span class="code-val">#9B59B6</span>;
+  <span class="code-kw">color</span>: <span class="code-val">#fff</span>;
+}
+
+<span class="code-cm">/* State — controls visibility */</span>
+<span class="code-sel">.panel.is-hidden</span> { <span class="code-kw">display</span>: <span class="code-val">none</span>; }</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pros/Cons -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9878;&#65039;</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">&#10003; Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Flexible categorization that adapts to your project</li>
+            <li>Good documentation-driven approach to CSS</li>
+            <li>Works with existing CSS &mdash; no rewrite required</li>
+            <li>Prefixes (l-, is-) prevent naming conflicts</li>
+            <li>Easy to adopt incrementally, one category at a time</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">&#10007; Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>Categories can overlap &mdash; is it a module or a layout?</li>
+            <li>Less strict than BEM, leaving room for inconsistency</li>
+            <li>State classes can proliferate without governance</li>
+            <li>Theme layer is underused in practice</li>
+            <li>Learning the categorization takes time for new team members</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Mid-to-large projects that need organized CSS without strict naming enforcement. Teams that want a mental model for organizing stylesheets without overhauling their existing codebase.</p>
+      </div>
+    </section>
+
+    <!-- Code -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128221;</span>Implementation</h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-categories')">All 5 Categories</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-file')">File Structure</button>
+        </div>
+        <pre class="code-block" id="code-categories"><code><span class="code-cm">/* ========== BASE ========== */</span>
+<span class="code-sel">html</span>  { <span class="code-kw">box-sizing</span>: <span class="code-val">border-box</span>; }
+<span class="code-sel">*</span>     { <span class="code-kw">box-sizing</span>: <span class="code-val">inherit</span>; }
+<span class="code-sel">body</span>  { <span class="code-kw">font-family</span>: <span class="code-val">system-ui, sans-serif</span>; }
+<span class="code-sel">a</span>     { <span class="code-kw">color</span>: <span class="code-val">#9B59B6</span>; }
+
+<span class="code-cm">/* ========== LAYOUT ========== */</span>
+<span class="code-sel">.l-header</span>  { <span class="code-kw">display</span>: <span class="code-val">flex</span>; <span class="code-kw">justify-content</span>: <span class="code-val">space-between</span>; <span class="code-kw">padding</span>: <span class="code-val">16px</span>; }
+<span class="code-sel">.l-sidebar</span> { <span class="code-kw">width</span>: <span class="code-val">260px</span>; <span class="code-kw">float</span>: <span class="code-val">left</span>; }
+<span class="code-sel">.l-main</span>    { <span class="code-kw">margin-left</span>: <span class="code-val">280px</span>; }
+
+<span class="code-cm">/* ========== MODULE ========== */</span>
+<span class="code-sel">.card</span>       { <span class="code-kw">border</span>: <span class="code-val">1px solid #eee</span>; <span class="code-kw">border-radius</span>: <span class="code-val">8px</span>; }
+<span class="code-sel">.card-title</span> { <span class="code-kw">font-size</span>: <span class="code-val">18px</span>; <span class="code-kw">font-weight</span>: <span class="code-val">700</span>; }
+<span class="code-sel">.card-body</span>  { <span class="code-kw">padding</span>: <span class="code-val">16px</span>; }
+
+<span class="code-cm">/* ========== STATE ========== */</span>
+<span class="code-sel">.is-active</span>    { <span class="code-kw">font-weight</span>: <span class="code-val">700</span>; <span class="code-kw">color</span>: <span class="code-val">#9B59B6</span>; }
+<span class="code-sel">.is-hidden</span>    { <span class="code-kw">display</span>: <span class="code-val">none</span>; }
+<span class="code-sel">.is-collapsed</span> { <span class="code-kw">height</span>: <span class="code-val">0</span>; <span class="code-kw">overflow</span>: <span class="code-val">hidden</span>; }
+
+<span class="code-cm">/* ========== THEME ========== */</span>
+<span class="code-sel">.theme-dark .card</span>  { <span class="code-kw">background</span>: <span class="code-val">#1a1a2e</span>; <span class="code-kw">color</span>: <span class="code-val">#eee</span>; }
+<span class="code-sel">.theme-brand .card</span> { <span class="code-kw">border-color</span>: <span class="code-val">#9B59B6</span>; }</code></pre>
+        <pre class="code-block" id="code-file" hidden><code><span class="code-cm">/* Recommended file structure */</span>
+
+styles/
+  <span class="code-sel">base.css</span>       <span class="code-cm">/* Defaults: html, body, a, h1-h6 */</span>
+  <span class="code-sel">layout.css</span>     <span class="code-cm">/* Major sections: .l-header, .l-grid */</span>
+  modules/
+    <span class="code-sel">card.css</span>     <span class="code-cm">/* .card, .card-title, .card-body */</span>
+    <span class="code-sel">nav.css</span>      <span class="code-cm">/* .nav, .nav-item */</span>
+    <span class="code-sel">modal.css</span>    <span class="code-cm">/* .modal, .modal-header */</span>
+    <span class="code-sel">tabs.css</span>     <span class="code-cm">/* .tabs, .tabs-item */</span>
+  <span class="code-sel">state.css</span>      <span class="code-cm">/* .is-active, .is-hidden, .is-loading */</span>
+  <span class="code-sel">theme.css</span>      <span class="code-cm">/* .theme-dark, .theme-brand overrides */</span>
+
+<span class="code-cm">/* Import order matters */</span>
+<span class="code-sel">@import</span> <span class="code-str">"base.css"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"layout.css"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"modules/card.css"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"modules/nav.css"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"state.css"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"theme.css"</span>;</code></pre>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../oocss/" class="method-nav__link">
+        <span class="method-nav__label">&larr; Previous</span>
+        <span class="method-nav__name">OOCSS</span>
+      </a>
+      <a href="../itcss/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">Next &rarr;</span>
+        <span class="method-nav__name">ITCSS</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer"><p>Design System Methodologies &mdash; A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) { t.classList.remove('code-tab--active'); });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) { b.hidden = b.id !== targetId; });
+    }
+    function smacssTab(index) {
+      document.querySelectorAll('#smacss-tabs .demo-tabs__item').forEach(function(t, i) {
+        t.classList.toggle('is-active', i === index);
+      });
+      for (var i = 0; i < 3; i++) {
+        document.getElementById('smacss-panel-' + i).classList.toggle('is-hidden', i !== index);
+      }
+    }
+  </script>
+</body>
+</html>

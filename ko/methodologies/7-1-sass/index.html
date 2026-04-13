@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>7-1 SASS 패턴 — 디자인 시스템 방법론</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #E91E63; --method-accent-rgb: 233, 30, 99; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 이동</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true"><div class="aurora__blob aurora__blob--1" style="background:var(--method-accent);"></div><div class="aurora__blob aurora__blob--2"></div><div class="aurora__blob aurora__blob--3"></div></div>
+  <nav class="nav"><a href="../../" class="nav__logo"><span class="nav__logo-icon" aria-hidden="true">DS</span><span>DS 방법론</span></a><div class="nav__actions"><div class="nav__lang-toggle"><span class="nav__lang-btn nav__lang-btn--active">KO</span><a href="../../../en/methodologies/7-1-sass/" class="nav__lang-btn" onclick="saveLang('en')">EN</a></div><button class="nav__theme-btn" onclick="toggleTheme()" aria-label="테마 전환">◐</button></div></nav>
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← 모든 방법론</a>
+      <div class="detail-hero__tags"><span class="detail-tag detail-tag--accent">구조화</span></div>
+      <h1 class="detail-hero__title">7-1 SASS 패턴</h1>
+      <p class="detail-hero__subtitle">7개의 디렉토리, 1개의 메인 파일 — 대규모 프로젝트를 위한 검증된 SASS/SCSS 파일 구성 패턴.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">저자</span><span class="detail-stat__value">Hugo Giraudel</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">카테고리</span><span class="detail-stat__value">파일 구성</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">복잡도</span><span class="detail-stat__value">낮음</span></div>
+      </div>
+    </section>
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div class="layers-diagram" style="max-width:460px;">
+        <div class="layers-diagram__item" style="opacity:0.45;"><span class="layers-diagram__num">1</span><span class="layers-diagram__label">abstracts/</span><span class="layers-diagram__desc">변수, 믹스인, 함수</span></div>
+        <div class="layers-diagram__item" style="opacity:0.52;"><span class="layers-diagram__num">2</span><span class="layers-diagram__label">vendors/</span><span class="layers-diagram__desc">서드파티 CSS</span></div>
+        <div class="layers-diagram__item" style="opacity:0.59;"><span class="layers-diagram__num">3</span><span class="layers-diagram__label">base/</span><span class="layers-diagram__desc">리셋, 타이포그래피</span></div>
+        <div class="layers-diagram__item" style="opacity:0.66;"><span class="layers-diagram__num">4</span><span class="layers-diagram__label">layout/</span><span class="layers-diagram__desc">그리드, 헤더, 풋터</span></div>
+        <div class="layers-diagram__item" style="opacity:0.77;"><span class="layers-diagram__num">5</span><span class="layers-diagram__label">components/</span><span class="layers-diagram__desc">버튼, 카드, 모달</span></div>
+        <div class="layers-diagram__item" style="opacity:0.88;"><span class="layers-diagram__num">6</span><span class="layers-diagram__label">pages/</span><span class="layers-diagram__desc">페이지별 스타일</span></div>
+        <div class="layers-diagram__item" style="opacity:0.94;"><span class="layers-diagram__num">7</span><span class="layers-diagram__label">themes/</span><span class="layers-diagram__desc">테마 변형</span></div>
+        <div class="layers-diagram__item"><span class="layers-diagram__num">→</span><span class="layers-diagram__label">main.scss</span><span class="layers-diagram__desc">모든 것을 임포트</span></div>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>핵심 개념</h2>
+      <div class="detail-section__text">
+        <p>7-1 패턴은 SASS/SCSS 파일을 7개 폴더로 나누고 1개의 main.scss에서 모두 임포트합니다. 임포트 순서가 중요합니다 — abstracts가 먼저, 그다음 vendors, base, layout, components, pages, themes 순서로 진행합니다.</p>
+        <p>이 구조는 어떤 스타일이든 어디에 있는지 즉시 알 수 있게 해줍니다. 버튼 스타일? <code>components/_buttons.scss</code>. 전역 변수? <code>abstracts/_variables.scss</code>. 명확한 관심사 분리로 팀 작업이 쉬워집니다.</p>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>강점과 한계</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--pro">✓ 강점</h3><ul class="pros-cons__list"><li>명확한 파일 구성</li><li>어떤 스타일이든 쉽게 찾기</li><li>모든 SASS 프로젝트와 호환</li><li>관심사 분리 우수</li><li>팀 친화적 구조</li></ul></div>
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--con">✗ 한계</h3><ul class="pros-cons__list"><li>SASS/SCSS 전처리기 필수</li><li>소규모 프로젝트에는 과함</li><li>일부 폴더가 비어있을 수 있음</li><li>임포트 순서 유지 필요</li><li>네이밍 충돌 해결 미포함</li></ul></div>
+      </div>
+      <div class="best-for"><h3 class="best-for__title">적합한 상황</h3><p class="best-for__text">명확하고 예측 가능한 파일 구성이 필요한 대규모 SASS/SCSS 프로젝트에 적합합니다.</p></div>
+    </section>
+    <nav class="method-nav">
+      <a href="../design-tokens/" class="method-nav__link"><span class="method-nav__label">← 이전</span><span class="method-nav__name">Design Tokens</span></a>
+      <a href="../feature-sliced/" class="method-nav__link method-nav__link--next"><span class="method-nav__label">다음 →</span><span class="method-nav__name">Feature-Sliced Design</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><p>디자인 시스템 방법론 — 13가지 접근법을 시각적으로 안내합니다.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+</body>
+</html>

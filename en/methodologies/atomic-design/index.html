@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Atomic Design — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>
+    :root { --method-accent: #E74C3C; --method-accent-rgb: 231, 76, 60; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS Methods</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/atomic-design/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">Component Organization</span>
+        <span class="detail-tag">2013</span>
+      </div>
+      <h1 class="detail-hero__title">Atomic Design</h1>
+      <p class="detail-hero__subtitle">A chemistry-inspired methodology that structures UI components into a hierarchy — from the simplest atoms to complete pages.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat">
+          <span class="detail-stat__label">Author</span>
+          <span class="detail-stat__value">Brad Frost</span>
+        </div>
+        <div class="detail-stat">
+          <span class="detail-stat__label">Year</span>
+          <span class="detail-stat__value">2013</span>
+        </div>
+        <div class="detail-stat">
+          <span class="detail-stat__label">Category</span>
+          <span class="detail-stat__value">Component Organization</span>
+        </div>
+        <div class="detail-stat">
+          <span class="detail-stat__label">Complexity</span>
+          <span class="detail-stat__value">Moderate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div class="layers-diagram">
+        <div class="layers-diagram__item" style="opacity: 0.5; max-width: 60%;">
+          <span class="layers-diagram__num">1</span>
+          <span class="layers-diagram__label">Atoms</span>
+          <span class="layers-diagram__desc">Buttons, inputs, labels</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity: 0.6; max-width: 70%;">
+          <span class="layers-diagram__num">2</span>
+          <span class="layers-diagram__label">Molecules</span>
+          <span class="layers-diagram__desc">Search form, input group</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity: 0.75; max-width: 80%;">
+          <span class="layers-diagram__num">3</span>
+          <span class="layers-diagram__label">Organisms</span>
+          <span class="layers-diagram__desc">Header, product card</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity: 0.88; max-width: 90%;">
+          <span class="layers-diagram__num">4</span>
+          <span class="layers-diagram__label">Templates</span>
+          <span class="layers-diagram__desc">Page layouts</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity: 1;">
+          <span class="layers-diagram__num">5</span>
+          <span class="layers-diagram__label">Pages</span>
+          <span class="layers-diagram__desc">Real content instances</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title">
+        <span class="detail-section__title-icon">💡</span>
+        Core Concept
+      </h2>
+      <div class="detail-section__text">
+        <p>Atomic Design is a methodology created by Brad Frost that draws inspiration from chemistry. Just as all matter is composed of atoms that combine into molecules and then more complex organisms, UI interfaces can be broken down into fundamental building blocks that combine to form increasingly complex components.</p>
+        <p>The five levels create a clear mental model for both designers and developers. <strong>Atoms</strong> are the most basic HTML elements — buttons, inputs, labels, and other elements that can't be broken down further. <strong>Molecules</strong> are simple groups of atoms functioning together as a unit (like a search form with an input and button). <strong>Organisms</strong> are complex UI sections made of molecules and atoms (like a header with logo, navigation, and search).</p>
+        <p><strong>Templates</strong> are page-level wireframes that define the layout structure without real content. <strong>Pages</strong> are specific instances of templates with real, representative content — they're where you test the effectiveness of the entire design system.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="detail-section">
+      <h2 class="detail-section__title">
+        <span class="detail-section__title-icon">⚡</span>
+        Live Demo
+      </h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>Atomic Design in Action</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">Toggle Source</button>
+        </div>
+        <div class="live-demo__preview">
+          <!-- ATOM: Button -->
+          <div style="margin-bottom: 24px;">
+            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px;">⚛️ Atom — Button</p>
+            <button style="padding: 10px 20px; background: var(--method-accent); color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Subscribe</button>
+          </div>
+
+          <!-- MOLECULE: Input + Button -->
+          <div style="margin-bottom: 24px;">
+            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px;">🧬 Molecule — Search Form</p>
+            <div style="display: flex; gap: 8px; max-width: 360px;">
+              <input type="text" placeholder="Search..." style="flex: 1; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-elevated); color: var(--ink); font-size: 14px; font-family: inherit;" />
+              <button style="padding: 10px 20px; background: var(--method-accent); color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Search</button>
+            </div>
+          </div>
+
+          <!-- ORGANISM: Card -->
+          <div style="margin-bottom: 0;">
+            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px;">🦠 Organism — Product Card</p>
+            <div style="max-width: 300px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg-elevated);">
+              <div style="height: 120px; background: linear-gradient(135deg, rgba(231,76,60,0.2), rgba(231,76,60,0.05));"></div>
+              <div style="padding: 16px;">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 4px;">Product Name</h3>
+                <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">A brief description of this product.</p>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 18px; font-weight: 700; color: var(--method-accent);">$49</span>
+                  <button style="padding: 8px 16px; background: var(--method-accent); color: #fff; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">/* Atom: Button */</span>
+<span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"btn btn--primary"</span><span class="code-tag">&gt;</span>Subscribe<span class="code-tag">&lt;/button&gt;</span>
+
+<span class="code-cm">/* Molecule: Search Form */</span>
+<span class="code-tag">&lt;form</span> <span class="code-attr">class</span>=<span class="code-str">"search-form"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;input</span> <span class="code-attr">class</span>=<span class="code-str">"input"</span> <span class="code-attr">type</span>=<span class="code-str">"text"</span> /&gt;
+  <span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"btn btn--primary"</span><span class="code-tag">&gt;</span>Search<span class="code-tag">&lt;/button&gt;</span>
+<span class="code-tag">&lt;/form&gt;</span>
+
+<span class="code-cm">/* Organism: Product Card */</span>
+<span class="code-tag">&lt;article</span> <span class="code-attr">class</span>=<span class="code-str">"product-card"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;img</span> <span class="code-attr">class</span>=<span class="code-str">"product-card__image"</span> /&gt;
+  <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"product-card__body"</span><span class="code-tag">&gt;</span>
+    <span class="code-tag">&lt;h3&gt;</span>Product Name<span class="code-tag">&lt;/h3&gt;</span>
+    <span class="code-tag">&lt;p&gt;</span>Description<span class="code-tag">&lt;/p&gt;</span>
+    <span class="code-tag">&lt;span</span> <span class="code-attr">class</span>=<span class="code-str">"price"</span><span class="code-tag">&gt;</span>$49<span class="code-tag">&lt;/span&gt;</span>
+    <span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"btn btn--primary"</span><span class="code-tag">&gt;</span>Add to Cart<span class="code-tag">&lt;/button&gt;</span>
+  <span class="code-tag">&lt;/div&gt;</span>
+<span class="code-tag">&lt;/article&gt;</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strengths & Limitations -->
+    <section class="detail-section">
+      <h2 class="detail-section__title">
+        <span class="detail-section__title-icon">⚖️</span>
+        Strengths & Limitations
+      </h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">✓ Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Clear mental model shared by designers and developers</li>
+            <li>Promotes reusability — components built once, used everywhere</li>
+            <li>Scales well for large design systems</li>
+            <li>Works naturally with modern component frameworks (React, Vue)</li>
+            <li>Excellent for design-to-development handoff</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">✗ Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>Classification ambiguity — what's a molecule vs. an organism?</li>
+            <li>Can feel over-engineered for small projects</li>
+            <li>Doesn't address CSS specificity or naming</li>
+            <li>Template vs. page distinction can be confusing</li>
+            <li>Requires team alignment on classification rules</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Teams building scalable design systems from scratch. Ideal when you need a clear hierarchy that both designers and developers can reference. Works especially well with component-based frameworks like React, Vue, or Svelte.</p>
+      </div>
+    </section>
+
+    <!-- Code Implementation -->
+    <section class="detail-section">
+      <h2 class="detail-section__title">
+        <span class="detail-section__title-icon">📝</span>
+        Implementation
+      </h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-html')">HTML Structure</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-css')">CSS</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-fs')">File Structure</button>
+        </div>
+        <pre class="code-block" id="code-html"><code><span class="code-cm">&lt;!-- Atom --&gt;</span>
+<span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"btn"</span><span class="code-tag">&gt;</span>Click me<span class="code-tag">&lt;/button&gt;</span>
+<span class="code-tag">&lt;input</span> <span class="code-attr">class</span>=<span class="code-str">"input"</span> <span class="code-attr">type</span>=<span class="code-str">"text"</span> /&gt;
+<span class="code-tag">&lt;label</span> <span class="code-attr">class</span>=<span class="code-str">"label"</span><span class="code-tag">&gt;</span>Name<span class="code-tag">&lt;/label&gt;</span>
+
+<span class="code-cm">&lt;!-- Molecule: combines atoms --&gt;</span>
+<span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"form-field"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;label</span> <span class="code-attr">class</span>=<span class="code-str">"label"</span><span class="code-tag">&gt;</span>Email<span class="code-tag">&lt;/label&gt;</span>
+  <span class="code-tag">&lt;input</span> <span class="code-attr">class</span>=<span class="code-str">"input"</span> <span class="code-attr">type</span>=<span class="code-str">"email"</span> /&gt;
+<span class="code-tag">&lt;/div&gt;</span>
+
+<span class="code-cm">&lt;!-- Organism: complex section --&gt;</span>
+<span class="code-tag">&lt;header</span> <span class="code-attr">class</span>=<span class="code-str">"site-header"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;a</span> <span class="code-attr">class</span>=<span class="code-str">"logo"</span><span class="code-tag">&gt;</span>Brand<span class="code-tag">&lt;/a&gt;</span>
+  <span class="code-tag">&lt;nav</span> <span class="code-attr">class</span>=<span class="code-str">"nav-list"</span><span class="code-tag">&gt;</span>...<span class="code-tag">&lt;/nav&gt;</span>
+  <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"search-form"</span><span class="code-tag">&gt;</span>...<span class="code-tag">&lt;/div&gt;</span>
+<span class="code-tag">&lt;/header&gt;</span></code></pre>
+        <pre class="code-block" id="code-css" hidden><code><span class="code-cm">/* Atoms */</span>
+<span class="code-sel">.btn</span> {
+  <span class="code-kw">padding</span>: <span class="code-val">10px 20px</span>;
+  <span class="code-kw">border-radius</span>: <span class="code-val">8px</span>;
+  <span class="code-kw">font-weight</span>: <span class="code-val">600</span>;
+}
+<span class="code-sel">.input</span> {
+  <span class="code-kw">padding</span>: <span class="code-val">10px 14px</span>;
+  <span class="code-kw">border</span>: <span class="code-val">1px solid var(--line)</span>;
+  <span class="code-kw">border-radius</span>: <span class="code-val">8px</span>;
+}
+
+<span class="code-cm">/* Molecules */</span>
+<span class="code-sel">.form-field</span> {
+  <span class="code-kw">display</span>: <span class="code-val">flex</span>;
+  <span class="code-kw">flex-direction</span>: <span class="code-val">column</span>;
+  <span class="code-kw">gap</span>: <span class="code-val">4px</span>;
+}
+<span class="code-sel">.search-form</span> {
+  <span class="code-kw">display</span>: <span class="code-val">flex</span>;
+  <span class="code-kw">gap</span>: <span class="code-val">8px</span>;
+}
+
+<span class="code-cm">/* Organisms */</span>
+<span class="code-sel">.site-header</span> {
+  <span class="code-kw">display</span>: <span class="code-val">flex</span>;
+  <span class="code-kw">align-items</span>: <span class="code-val">center</span>;
+  <span class="code-kw">justify-content</span>: <span class="code-val">space-between</span>;
+  <span class="code-kw">padding</span>: <span class="code-val">16px 24px</span>;
+}</code></pre>
+        <pre class="code-block" id="code-fs" hidden><code><span class="code-cm">/* Recommended file structure */</span>
+components/
+├── atoms/
+│   ├── Button/
+│   │   ├── Button.jsx
+│   │   └── Button.css
+│   ├── Input/
+│   └── Label/
+├── molecules/
+│   ├── SearchForm/
+│   ├── FormField/
+│   └── NavItem/
+├── organisms/
+│   ├── Header/
+│   ├── ProductCard/
+│   └── Footer/
+├── templates/
+│   ├── MainLayout/
+│   └── DashboardLayout/
+└── pages/
+    ├── HomePage/
+    └── ProductPage/</code></pre>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="method-nav">
+      <a href="../domain-driven/" class="method-nav__link">
+        <span class="method-nav__label">← Previous</span>
+        <span class="method-nav__name">Domain-Driven Design</span>
+      </a>
+      <a href="../bem/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">Next →</span>
+        <span class="method-nav__name">BEM</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>Design System Methodologies — A visual guide to 13 approaches.</p>
+  </footer>
+
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) {
+        t.classList.remove('code-tab--active');
+      });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) {
+        b.hidden = b.id !== targetId;
+      });
+    }
+  </script>
+</body>
+</html>

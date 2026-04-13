@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Design Tokens — 디자인 시스템 방법론</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #1ABC9C; --method-accent-rgb: 26, 188, 156; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 이동</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS 방법론</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <span class="nav__lang-btn nav__lang-btn--active">KO</span>
+        <a href="../../../en/methodologies/design-tokens/" class="nav__lang-btn" onclick="saveLang('en')">EN</a>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="테마 전환">◐</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">&larr; 모든 방법론</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">조직화</span>
+        <span class="detail-tag">W3C 표준</span>
+      </div>
+      <h1 class="detail-hero__title">Design Tokens</h1>
+      <p class="detail-hero__subtitle">플랫폼에 구애받지 않는 디자인 결정을 변수로 저장하여, 디자인과 코드 사이의 단일 진실 공급원(Single Source of Truth)을 실현합니다.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">기원</span><span class="detail-stat__value">Salesforce / W3C</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">표준</span><span class="detail-stat__value">W3C 초안</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">분류</span><span class="detail-stat__value">크로스 플랫폼</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">복잡도</span><span class="detail-stat__value">보통</span></div>
+      </div>
+    </section>
+
+    <!-- Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div class="layers-diagram" style="max-width: 460px;">
+        <div class="layers-diagram__item" style="opacity: 0.5;">
+          <span class="layers-diagram__num">1</span>
+          <span class="layers-diagram__label">Primitive Tokens</span>
+          <span class="layers-diagram__desc">#1ABC9C, 16px, 700</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity: 0.75;">
+          <span class="layers-diagram__num">2</span>
+          <span class="layers-diagram__label">Semantic Tokens</span>
+          <span class="layers-diagram__desc">color-primary, space-lg</span>
+        </div>
+        <div class="layers-diagram__item">
+          <span class="layers-diagram__num">3</span>
+          <span class="layers-diagram__label">Component Tokens</span>
+          <span class="layers-diagram__desc">btn-bg, card-radius</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>핵심 개념</h2>
+      <div class="detail-section__text">
+        <p>Design Tokens는 디자인 시스템의 가장 작고 분리할 수 없는 단위로, 디자인 결정을 데이터로 표현한 것입니다. 색상, 타이포그래피, 간격, 테두리 반경, 그림자 등 모든 시각적 속성을 토큰으로 캡처하여 모든 플랫폼과 도구에서 일관되게 사용할 수 있습니다.</p>
+        <p>핵심은 3계층 구조에 있습니다. <strong>Primitive Tokens</strong>는 원시 값입니다(<code>blue-500: #3498DB</code>). <strong>Semantic Tokens</strong>는 Primitive에 의미를 부여합니다(<code>color-primary: {blue-500}</code>). <strong>Component Tokens</strong>는 특정 컴포넌트에 값을 한정합니다(<code>button-bg: {color-primary}</code>). 이러한 계층 구조 덕분에 하나의 Primitive를 변경하면 전체 시스템에 올바르게 반영됩니다.</p>
+        <p>W3C Design Tokens Community Group은 DTCG 형식을 표준화하고 있으며, 토큰을 한 번 작성하면 CSS, iOS, Android, Figma 같은 디자인 도구에서 모두 사용할 수 있는 진정한 단일 진실 공급원을 가능하게 합니다.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo: Token Switching -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚡</span>라이브 데모 — Token 테마 적용</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>토큰을 변경하여 테마를 전환해 보세요</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">소스 보기</button>
+        </div>
+        <div class="live-demo__preview">
+          <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+            <button onclick="setThemeDemo('default')" style="padding: 8px 16px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font-family: inherit; font-size: 13px; cursor: pointer;">기본</button>
+            <button onclick="setThemeDemo('ocean')" style="padding: 8px 16px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font-family: inherit; font-size: 13px; cursor: pointer;">오션</button>
+            <button onclick="setThemeDemo('sunset')" style="padding: 8px 16px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font-family: inherit; font-size: 13px; cursor: pointer;">선셋</button>
+          </div>
+          <div id="tokenDemo" style="--token-primary: #1ABC9C; --token-bg: #f0fdf9; --token-text: #064e3b; padding: 20px; border-radius: 12px; background: var(--token-bg); transition: all 0.3s;">
+            <h3 style="color: var(--token-primary); font-size: 18px; margin-bottom: 8px; transition: color 0.3s;">테마 적용 컴포넌트</h3>
+            <p style="color: var(--token-text); font-size: 14px; margin-bottom: 12px; transition: color 0.3s;">동일한 HTML에 다른 토큰을 적용하면 시각적으로 완전히 달라집니다.</p>
+            <button style="padding: 8px 20px; background: var(--token-primary); color: #fff; border: none; border-radius: 6px; font-size: 13px; cursor: pointer; transition: background 0.3s;">실행</button>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">/* Primitive tokens */</span>
+<span class="code-sel">:root</span> {
+  <span class="code-kw">--teal-500</span>: <span class="code-val">#1ABC9C</span>;
+  <span class="code-kw">--blue-600</span>: <span class="code-val">#2563EB</span>;
+  <span class="code-kw">--orange-500</span>: <span class="code-val">#F97316</span>;
+}
+
+<span class="code-cm">/* Semantic tokens (theme: default) */</span>
+<span class="code-sel">[data-theme="default"]</span> {
+  <span class="code-kw">--color-primary</span>: <span class="code-val">var(--teal-500)</span>;
+  <span class="code-kw">--color-bg</span>: <span class="code-val">#f0fdf9</span>;
+}
+
+<span class="code-cm">/* Semantic tokens (theme: ocean) */</span>
+<span class="code-sel">[data-theme="ocean"]</span> {
+  <span class="code-kw">--color-primary</span>: <span class="code-val">var(--blue-600)</span>;
+  <span class="code-kw">--color-bg</span>: <span class="code-val">#eff6ff</span>;
+}
+
+<span class="code-cm">/* Component tokens */</span>
+<span class="code-sel">.btn</span> {
+  <span class="code-kw">background</span>: <span class="code-val">var(--color-primary)</span>;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pros/Cons -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>장점과 한계</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">✓ 장점</h3>
+          <ul class="pros-cons__list">
+            <li>디자인 도구와 코드 전반에 걸친 단일 진실 공급원</li>
+            <li>테마 전환이 간편 — 토큰 세트만 교체하면 됨</li>
+            <li>크로스 플랫폼 지원 (웹, iOS, Android)</li>
+            <li>W3C 표준화로 장기적 안정성 보장</li>
+            <li>디자인-코드 핸드오프 자동화</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">✗ 한계</h3>
+          <ul class="pros-cons__list">
+            <li>네이밍 체계를 제대로 잡는 데 노력이 필요</li>
+            <li>과도한 토큰화는 시스템을 경직되게 만들 수 있음</li>
+            <li>도구 설정(Style Dictionary 등)에 러닝 커브 존재</li>
+            <li>W3C 스펙이 아직 초안 단계 — 형식이 변경될 수 있음</li>
+            <li>소규모 프로젝트에는 추상화 계층이 불필요할 수 있음</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">적합한 환경</h3>
+        <p class="best-for__text">하나의 변경이 모든 곳에 전파되어야 하는 멀티 플랫폼 디자인 시스템에 적합합니다. 다크 모드나 브랜드 변형 등 테마 적용이 핵심 요구사항일 때 필수적이며, 웹에서는 CSS custom properties와 함께 사용하면 특히 효과적입니다.</p>
+      </div>
+    </section>
+
+    <!-- Code -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">📝</span>구현 방법</h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-css-tokens')">CSS Custom Properties</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-json')">JSON 형식 (DTCG)</button>
+        </div>
+        <pre class="code-block" id="code-css-tokens"><code><span class="code-cm">/* ── 1. Primitive Tokens ── */</span>
+<span class="code-sel">:root</span> {
+  <span class="code-kw">--color-teal-100</span>: <span class="code-val">#ccfbf1</span>;
+  <span class="code-kw">--color-teal-500</span>: <span class="code-val">#1ABC9C</span>;
+  <span class="code-kw">--color-teal-900</span>: <span class="code-val">#064e3b</span>;
+  <span class="code-kw">--space-4</span>: <span class="code-val">4px</span>;
+  <span class="code-kw">--space-8</span>: <span class="code-val">8px</span>;
+  <span class="code-kw">--space-16</span>: <span class="code-val">16px</span>;
+  <span class="code-kw">--radius-sm</span>: <span class="code-val">6px</span>;
+  <span class="code-kw">--radius-md</span>: <span class="code-val">12px</span>;
+}
+
+<span class="code-cm">/* ── 2. Semantic Tokens ── */</span>
+<span class="code-sel">:root</span> {
+  <span class="code-kw">--color-primary</span>: <span class="code-val">var(--color-teal-500)</span>;
+  <span class="code-kw">--color-bg-surface</span>: <span class="code-val">var(--color-teal-100)</span>;
+  <span class="code-kw">--color-text</span>: <span class="code-val">var(--color-teal-900)</span>;
+  <span class="code-kw">--space-component-gap</span>: <span class="code-val">var(--space-8)</span>;
+}
+
+<span class="code-cm">/* ── 3. Component Tokens ── */</span>
+<span class="code-sel">.btn</span> {
+  <span class="code-kw">--btn-bg</span>: <span class="code-val">var(--color-primary)</span>;
+  <span class="code-kw">--btn-padding</span>: <span class="code-val">var(--space-8) var(--space-16)</span>;
+  <span class="code-kw">--btn-radius</span>: <span class="code-val">var(--radius-sm)</span>;
+
+  <span class="code-kw">background</span>: <span class="code-val">var(--btn-bg)</span>;
+  <span class="code-kw">padding</span>: <span class="code-val">var(--btn-padding)</span>;
+  <span class="code-kw">border-radius</span>: <span class="code-val">var(--btn-radius)</span>;
+}</code></pre>
+        <pre class="code-block" id="code-json" hidden><code><span class="code-cm">// tokens.json (W3C DTCG format)</span>
+{
+  <span class="code-attr">"color"</span>: {
+    <span class="code-attr">"teal"</span>: {
+      <span class="code-attr">"500"</span>: {
+        <span class="code-attr">"$value"</span>: <span class="code-str">"#1ABC9C"</span>,
+        <span class="code-attr">"$type"</span>: <span class="code-str">"color"</span>
+      }
+    },
+    <span class="code-attr">"primary"</span>: {
+      <span class="code-attr">"$value"</span>: <span class="code-str">"{color.teal.500}"</span>,
+      <span class="code-attr">"$type"</span>: <span class="code-str">"color"</span>,
+      <span class="code-attr">"$description"</span>: <span class="code-str">"Primary brand color"</span>
+    }
+  },
+  <span class="code-attr">"spacing"</span>: {
+    <span class="code-attr">"sm"</span>: { <span class="code-attr">"$value"</span>: <span class="code-str">"8px"</span>, <span class="code-attr">"$type"</span>: <span class="code-str">"dimension"</span> },
+    <span class="code-attr">"md"</span>: { <span class="code-attr">"$value"</span>: <span class="code-str">"16px"</span>, <span class="code-attr">"$type"</span>: <span class="code-str">"dimension"</span> }
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../itcss/" class="method-nav__link">
+        <span class="method-nav__label">&larr; 이전</span>
+        <span class="method-nav__name">ITCSS</span>
+      </a>
+      <a href="../7-1-sass/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">다음 &rarr;</span>
+        <span class="method-nav__name">7-1 SASS Pattern</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer"><p>디자인 시스템 방법론 — 13가지 접근법을 시각적으로 안내합니다.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) { t.classList.remove('code-tab--active'); });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) { b.hidden = b.id !== targetId; });
+    }
+    function setThemeDemo(theme) {
+      var el = document.getElementById('tokenDemo');
+      var themes = {
+        default: { primary: '#1ABC9C', bg: '#f0fdf9', text: '#064e3b' },
+        ocean: { primary: '#2563EB', bg: '#eff6ff', text: '#1e3a5f' },
+        sunset: { primary: '#F97316', bg: '#fff7ed', text: '#7c2d12' }
+      };
+      var t = themes[theme];
+      el.style.setProperty('--token-primary', t.primary);
+      el.style.setProperty('--token-bg', t.bg);
+      el.style.setProperty('--token-text', t.text);
+    }
+  </script>
+</body>
+</html>

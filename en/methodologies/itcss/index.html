@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>ITCSS — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #E67E22; --method-accent-rgb: 230, 126, 34; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS Methods</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/itcss/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">&#9684;</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">&larr; All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">Specificity Management</span>
+        <span class="detail-tag">2015</span>
+      </div>
+      <h1 class="detail-hero__title">ITCSS</h1>
+      <p class="detail-hero__subtitle">Inverted Triangle CSS &mdash; organize stylesheets from generic to specific, low to high specificity.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Author</span><span class="detail-stat__value">Harry Roberts</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Year</span><span class="detail-stat__value">2015</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">Specificity Management</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">High</span></div>
+      </div>
+    </section>
+
+    <!-- Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; align-items: center; max-width: 520px; margin: 0 auto;">
+        <div style="font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;">Low specificity &rarr; High specificity</div>
+        <div style="border: 3px solid var(--method-accent); border-radius: 10px; padding: 12px 20px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">Settings</div>
+          <code style="font-size: 12px; color: var(--muted);">$font-size, $color-brand</code>
+        </div>
+        <div style="border: 3px solid rgba(230,126,34,0.85); border-radius: 10px; padding: 12px 20px; width: 93%; display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">Tools</div>
+          <code style="font-size: 12px; color: var(--muted);">@mixin, @function</code>
+        </div>
+        <div style="border: 3px solid rgba(230,126,34,0.72); border-radius: 10px; padding: 12px 20px; width: 86%; display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">Generic</div>
+          <code style="font-size: 12px; color: var(--muted);">reset, normalize</code>
+        </div>
+        <div style="border: 3px solid rgba(230,126,34,0.6); border-radius: 10px; padding: 12px 20px; width: 79%; display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">Elements</div>
+          <code style="font-size: 12px; color: var(--muted);">h1, a, img</code>
+        </div>
+        <div style="border: 3px solid rgba(230,126,34,0.47); border-radius: 10px; padding: 12px 20px; width: 72%; display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">Objects</div>
+          <code style="font-size: 12px; color: var(--muted);">.o-layout, .o-media</code>
+        </div>
+        <div style="border: 3px solid rgba(230,126,34,0.35); border-radius: 10px; padding: 12px 20px; width: 66%; display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">Components</div>
+          <code style="font-size: 12px; color: var(--muted);">.c-card, .c-btn</code>
+        </div>
+        <div style="border: 3px solid rgba(230,126,34,0.25); border-radius: 10px; padding: 12px 20px; width: 60%; display: flex; justify-content: space-between; align-items: center; background: rgba(230,126,34,0.04);">
+          <div style="font-size: 11px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em;">Utilities</div>
+          <code style="font-size: 12px; color: var(--muted);">.u-hidden !important</code>
+        </div>
+        <div style="font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 8px;">&#9660; Inverted Triangle &mdash; narrows toward high specificity</div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128161;</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p>ITCSS (Inverted Triangle CSS) is an architecture created by Harry Roberts that organizes your entire stylesheet from the most generic, far-reaching, low-specificity CSS at the top to the most explicit, localized, high-specificity CSS at the bottom.</p>
+        <p>The seven layers form an inverted triangle: <strong>Settings</strong> (variables and config &mdash; no CSS output), <strong>Tools</strong> (mixins and functions &mdash; no CSS output), <strong>Generic</strong> (resets and normalize), <strong>Elements</strong> (bare HTML element styles), <strong>Objects</strong> (layout patterns like media object, grid), <strong>Components</strong> (specific UI components), and <strong>Utilities</strong> (helper classes with <code>!important</code>).</p>
+        <p>The key insight is that specificity should only ever go in one direction &mdash; up. By ordering your CSS this way, you never have to fight the cascade. Later layers naturally override earlier ones because they have higher specificity. This eliminates "specificity wars" where developers pile on selectors or use <code>!important</code> hacks.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9889;</span>Live Demo</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>Layers Stacking in Action</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">Toggle Source</button>
+        </div>
+        <div class="live-demo__preview">
+          <style>
+            .demo-itcss-stack { display: flex; flex-direction: column; gap: 8px; max-width: 380px; }
+            .demo-itcss-layer { padding: 12px 16px; border-radius: 8px; font-size: 13px; }
+            .demo-itcss-layer code { font-size: 12px; display: block; margin-top: 4px; }
+            .demo-itcss-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+            .demo-itcss-result { margin-top: 16px; padding: 16px; border: 2px solid var(--method-accent); border-radius: 10px; max-width: 380px; }
+            .demo-itcss-result h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+            .demo-itcss-result p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+            .demo-itcss-btn { padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; border: none; cursor: pointer; }
+            .demo-itcss-btn--component { background: var(--method-accent); color: #fff; }
+            .demo-itcss-btn--utility { background: var(--method-accent); color: #fff; opacity: 0.5; pointer-events: none; }
+          </style>
+          <div class="demo-itcss-stack">
+            <div class="demo-itcss-layer" style="background: rgba(230,126,34,0.06); border: 1px solid rgba(230,126,34,0.15);">
+              <div class="demo-itcss-label" style="color: var(--method-accent);">Generic Layer</div>
+              <code style="color: var(--muted);">* { box-sizing: border-box; margin: 0; }</code>
+            </div>
+            <div class="demo-itcss-layer" style="background: rgba(230,126,34,0.1); border: 1px solid rgba(230,126,34,0.2);">
+              <div class="demo-itcss-label" style="color: var(--method-accent);">Elements Layer</div>
+              <code style="color: var(--muted);">h3 { font-size: 18px; } p { line-height: 1.5; }</code>
+            </div>
+            <div class="demo-itcss-layer" style="background: rgba(230,126,34,0.15); border: 1px solid rgba(230,126,34,0.25);">
+              <div class="demo-itcss-label" style="color: var(--method-accent);">Components Layer</div>
+              <code style="color: var(--muted);">.c-card { border: 1px solid; border-radius: 10px; }</code>
+            </div>
+            <div class="demo-itcss-layer" style="background: rgba(230,126,34,0.2); border: 1px solid rgba(230,126,34,0.3);">
+              <div class="demo-itcss-label" style="color: var(--method-accent);">Utilities Layer</div>
+              <code style="color: var(--muted);">.u-disabled { opacity: 0.5 !important; }</code>
+            </div>
+          </div>
+          <div class="demo-itcss-result">
+            <h3>Result: Layers compose naturally</h3>
+            <p>Each layer builds on the previous. The utility <code>.u-disabled</code> always wins.</p>
+            <div style="display: flex; gap: 8px;">
+              <button class="demo-itcss-btn demo-itcss-btn--component">Active Button</button>
+              <button class="demo-itcss-btn demo-itcss-btn--utility">Disabled Button</button>
+            </div>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">/* Generic — lowest specificity */</span>
+<span class="code-sel">*</span> { <span class="code-kw">box-sizing</span>: <span class="code-val">border-box</span>; <span class="code-kw">margin</span>: <span class="code-val">0</span>; }
+
+<span class="code-cm">/* Elements */</span>
+<span class="code-sel">h3</span> { <span class="code-kw">font-size</span>: <span class="code-val">18px</span>; }
+
+<span class="code-cm">/* Components — higher specificity */</span>
+<span class="code-sel">.c-btn</span> { <span class="code-kw">padding</span>: <span class="code-val">8px 20px</span>; <span class="code-kw">background</span>: <span class="code-val">#E67E22</span>; }
+
+<span class="code-cm">/* Utilities — highest, uses !important */</span>
+<span class="code-sel">.u-disabled</span> {
+  <span class="code-kw">opacity</span>: <span class="code-val">0.5 !important</span>;
+  <span class="code-kw">pointer-events</span>: <span class="code-val">none !important</span>;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pros/Cons -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9878;&#65039;</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">&#10003; Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Eliminates specificity conflicts entirely</li>
+            <li>Logical, predictable ordering of CSS</li>
+            <li>Combines beautifully with BEM naming</li>
+            <li>Scales to large codebases without breaking down</li>
+            <li>Makes code reviews systematic &mdash; check layer placement</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">&#10007; Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>High learning curve for the full 7-layer model</li>
+            <li>Requires a CSS preprocessor for full benefit</li>
+            <li>All-or-nothing adoption &mdash; partial use loses the benefits</li>
+            <li>7 layers can feel heavy for small projects</li>
+            <li>Strict ordering requires strong team discipline</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Large-scale projects where CSS specificity battles are a real problem. Especially effective when combined with BEM (for naming) and a preprocessor like Sass (for file organization). Not ideal for small projects or rapid prototypes.</p>
+      </div>
+    </section>
+
+    <!-- Code -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128221;</span>Implementation</h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-layers')">7 Layers</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-structure')">File Structure</button>
+        </div>
+        <pre class="code-block" id="code-layers"><code><span class="code-cm">/* 1. SETTINGS — variables, no CSS output */</span>
+<span class="code-sel">$color-brand</span>: <span class="code-val">#E67E22</span>;
+<span class="code-sel">$font-size-base</span>: <span class="code-val">16px</span>;
+<span class="code-sel">$spacing-unit</span>: <span class="code-val">8px</span>;
+
+<span class="code-cm">/* 2. TOOLS — mixins & functions, no CSS output */</span>
+<span class="code-sel">@mixin respond-to</span>(<span class="code-val">$bp</span>) {
+  <span class="code-sel">@media</span> (<span class="code-kw">min-width</span>: <span class="code-val">$bp</span>) { <span class="code-sel">@content</span>; }
+}
+
+<span class="code-cm">/* 3. GENERIC — resets, normalize */</span>
+<span class="code-sel">*,*::before,*::after</span> { <span class="code-kw">box-sizing</span>: <span class="code-val">border-box</span>; }
+<span class="code-sel">body</span> { <span class="code-kw">margin</span>: <span class="code-val">0</span>; }
+
+<span class="code-cm">/* 4. ELEMENTS — bare HTML tags */</span>
+<span class="code-sel">h1,h2,h3</span> { <span class="code-kw">line-height</span>: <span class="code-val">1.2</span>; }
+<span class="code-sel">a</span> { <span class="code-kw">color</span>: <span class="code-val">$color-brand</span>; }
+<span class="code-sel">img</span> { <span class="code-kw">max-width</span>: <span class="code-val">100%</span>; }
+
+<span class="code-cm">/* 5. OBJECTS — layout patterns (OOCSS-style) */</span>
+<span class="code-sel">.o-layout</span>  { <span class="code-kw">display</span>: <span class="code-val">flex</span>; <span class="code-kw">flex-wrap</span>: <span class="code-val">wrap</span>; }
+<span class="code-sel">.o-media</span>   { <span class="code-kw">display</span>: <span class="code-val">flex</span>; <span class="code-kw">gap</span>: <span class="code-val">16px</span>; }
+
+<span class="code-cm">/* 6. COMPONENTS — specific UI pieces */</span>
+<span class="code-sel">.c-card</span>    { <span class="code-kw">border</span>: <span class="code-val">1px solid #eee</span>; <span class="code-kw">border-radius</span>: <span class="code-val">8px</span>; }
+<span class="code-sel">.c-btn</span>     { <span class="code-kw">padding</span>: <span class="code-val">8px 20px</span>; <span class="code-kw">background</span>: <span class="code-val">$color-brand</span>; }
+
+<span class="code-cm">/* 7. UTILITIES — overrides with !important */</span>
+<span class="code-sel">.u-hidden</span>  { <span class="code-kw">display</span>: <span class="code-val">none !important</span>; }
+<span class="code-sel">.u-mt-0</span>    { <span class="code-kw">margin-top</span>: <span class="code-val">0 !important</span>; }
+<span class="code-sel">.u-text-center</span> { <span class="code-kw">text-align</span>: <span class="code-val">center !important</span>; }</code></pre>
+        <pre class="code-block" id="code-structure" hidden><code><span class="code-cm">/* ITCSS file structure with Sass */</span>
+
+scss/
+  settings/
+    <span class="code-sel">_colors.scss</span>      <span class="code-cm">/* Brand, UI, feedback colors */</span>
+    <span class="code-sel">_typography.scss</span>  <span class="code-cm">/* Font families, sizes, weights */</span>
+    <span class="code-sel">_spacing.scss</span>     <span class="code-cm">/* Spacing scale */</span>
+  tools/
+    <span class="code-sel">_mixins.scss</span>      <span class="code-cm">/* respond-to, clearfix */</span>
+    <span class="code-sel">_functions.scss</span>   <span class="code-cm">/* rem(), em(), color() */</span>
+  generic/
+    <span class="code-sel">_normalize.scss</span>   <span class="code-cm">/* CSS reset / normalize */</span>
+    <span class="code-sel">_box-sizing.scss</span>  <span class="code-cm">/* Universal box-sizing */</span>
+  elements/
+    <span class="code-sel">_headings.scss</span>    <span class="code-cm">/* h1-h6 defaults */</span>
+    <span class="code-sel">_links.scss</span>       <span class="code-cm">/* a tag defaults */</span>
+    <span class="code-sel">_images.scss</span>      <span class="code-cm">/* img { max-width: 100% } */</span>
+  objects/
+    <span class="code-sel">_layout.scss</span>      <span class="code-cm">/* .o-layout, .o-container */</span>
+    <span class="code-sel">_media.scss</span>       <span class="code-cm">/* .o-media object */</span>
+  components/
+    <span class="code-sel">_card.scss</span>        <span class="code-cm">/* .c-card */</span>
+    <span class="code-sel">_button.scss</span>      <span class="code-cm">/* .c-btn, .c-btn--primary */</span>
+    <span class="code-sel">_nav.scss</span>         <span class="code-cm">/* .c-nav */</span>
+  utilities/
+    <span class="code-sel">_hide.scss</span>        <span class="code-cm">/* .u-hidden */</span>
+    <span class="code-sel">_spacing.scss</span>     <span class="code-cm">/* .u-mt-0, .u-mb-lg */</span>
+    <span class="code-sel">_text.scss</span>        <span class="code-cm">/* .u-text-center */</span>
+
+  <span class="code-sel">main.scss</span>         <span class="code-cm">/* Import all in order ↓ */</span>
+
+<span class="code-cm">/* main.scss — order is everything */</span>
+<span class="code-sel">@import</span> <span class="code-str">"settings/colors"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"settings/typography"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"tools/mixins"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"generic/normalize"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"elements/headings"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"objects/layout"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"components/card"</span>;
+<span class="code-sel">@import</span> <span class="code-str">"utilities/hide"</span>;</code></pre>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../smacss/" class="method-nav__link">
+        <span class="method-nav__label">&larr; Previous</span>
+        <span class="method-nav__name">SMACSS</span>
+      </a>
+      <a href="../design-tokens/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">Next &rarr;</span>
+        <span class="method-nav__name">Design Tokens</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer"><p>Design System Methodologies &mdash; A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) { t.classList.remove('code-tab--active'); });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) { b.hidden = b.id !== targetId; });
+    }
+  </script>
+</body>
+</html>

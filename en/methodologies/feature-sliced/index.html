@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Feature-Sliced Design — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #00BCD4; --method-accent-rgb: 0, 188, 212; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS Methods</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/feature-sliced/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">&#9684;</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">&larr; All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">Feature Architecture</span>
+        <span class="detail-tag">Frontend</span>
+      </div>
+      <h1 class="detail-hero__title">Feature-Sliced Design</h1>
+      <p class="detail-hero__subtitle">Organize frontend code around features and user flows with six architectural layers.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Origin</span><span class="detail-stat__value">Frontend Community</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">Feature Architecture</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">High</span></div>
+      </div>
+    </section>
+
+    <!-- Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; max-width: 480px; margin: 0 auto;">
+        <div style="font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; text-align: center;">6 Layers (top can import from bottom, never reverse)</div>
+        <div style="border: 3px solid var(--method-accent); border-radius: 12px; padding: 14px 18px; text-align: center; background: rgba(0,188,212,0.08);">
+          <code style="font-weight: 700; font-size: 15px; color: var(--method-accent);">App</code>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Providers, routing, global styles</div>
+        </div>
+        <div style="text-align: center; color: var(--method-accent); font-size: 18px;">&#8595;</div>
+        <div style="border: 2px solid rgba(0,188,212,0.8); border-radius: 12px; padding: 14px 18px; text-align: center;">
+          <code style="font-weight: 700; font-size: 15px;">Pages</code>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Full page compositions</div>
+        </div>
+        <div style="text-align: center; color: var(--method-accent); font-size: 18px;">&#8595;</div>
+        <div style="border: 2px solid rgba(0,188,212,0.65); border-radius: 12px; padding: 14px 18px; text-align: center;">
+          <code style="font-weight: 700; font-size: 15px;">Widgets</code>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Complex compositional blocks (e.g., UserProfile card)</div>
+        </div>
+        <div style="text-align: center; color: var(--method-accent); font-size: 18px;">&#8595;</div>
+        <div style="border: 2px solid rgba(0,188,212,0.5); border-radius: 12px; padding: 14px 18px; text-align: center;">
+          <code style="font-weight: 700; font-size: 15px;">Features</code>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">User interactions (e.g., AddToCart, ToggleTheme)</div>
+        </div>
+        <div style="text-align: center; color: var(--method-accent); font-size: 18px;">&#8595;</div>
+        <div style="border: 2px solid rgba(0,188,212,0.35); border-radius: 12px; padding: 14px 18px; text-align: center;">
+          <code style="font-weight: 700; font-size: 15px;">Entities</code>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Business objects (e.g., User, Product, Order)</div>
+        </div>
+        <div style="text-align: center; color: var(--method-accent); font-size: 18px;">&#8595;</div>
+        <div style="border: 2px solid rgba(0,188,212,0.2); border-radius: 12px; padding: 14px 18px; text-align: center;">
+          <code style="font-weight: 700; font-size: 15px;">Shared</code>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Reusable UI kit, helpers, API clients, types</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128161;</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p>Feature-Sliced Design (FSD) organizes frontend code into six layers: <strong>App</strong>, <strong>Pages</strong>, <strong>Widgets</strong>, <strong>Features</strong>, <strong>Entities</strong>, and <strong>Shared</strong>. The fundamental rule is that each layer can only depend on layers below it — never above or sideways within the same layer.</p>
+        <p>Within each layer, code is split into <strong>slices</strong> (domain areas like "user", "product", "cart") and <strong>segments</strong> (technical purpose: <code>ui/</code> for components, <code>model/</code> for state/logic, <code>api/</code> for data fetching, <code>lib/</code> for utilities). This dual decomposition creates clear dependency rules and prevents spaghetti imports.</p>
+        <p>For example, a "Features/add-to-cart" slice might contain <code>ui/AddToCartButton.tsx</code>, <code>model/cartStore.ts</code>, and <code>api/cartApi.ts</code>. It can import from Entities (Product) and Shared (UI kit), but never from Widgets or Pages.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9889;</span>Live Demo</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>Feature Slice Structure</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">Toggle Source</button>
+        </div>
+        <div class="live-demo__preview">
+          <style>
+            .demo-fsd { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; line-height: 1.8; }
+            .demo-fsd__layer { font-weight: 700; color: var(--method-accent); }
+            .demo-fsd__slice { padding-left: 20px; color: var(--ink); }
+            .demo-fsd__segment { padding-left: 40px; color: var(--muted); }
+            .demo-fsd__file { padding-left: 60px; color: var(--muted); opacity: 0.7; font-size: 12px; }
+            .demo-fsd__arrow { color: var(--method-accent); font-size: 11px; padding-left: 40px; }
+          </style>
+          <div class="demo-fsd">
+            <div class="demo-fsd__layer">features/</div>
+            <div class="demo-fsd__slice">add-to-cart/</div>
+            <div class="demo-fsd__segment">ui/</div>
+            <div class="demo-fsd__file">AddToCartButton.tsx</div>
+            <div class="demo-fsd__segment">model/</div>
+            <div class="demo-fsd__file">cartStore.ts</div>
+            <div class="demo-fsd__segment">api/</div>
+            <div class="demo-fsd__file">cartApi.ts</div>
+            <div class="demo-fsd__segment">index.ts</div>
+            <div class="demo-fsd__arrow">&#8593; can import from entities/ and shared/</div>
+            <div class="demo-fsd__arrow" style="color: #f44336;">&#10007; cannot import from widgets/ or pages/</div>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">// features/add-to-cart/index.ts (public API)</span>
+<span class="code-kw">export</span> { <span class="code-val">AddToCartButton</span> } <span class="code-kw">from</span> <span class="code-str">'./ui/AddToCartButton'</span>;
+<span class="code-kw">export</span> { <span class="code-val">useCart</span> } <span class="code-kw">from</span> <span class="code-str">'./model/cartStore'</span>;
+
+<span class="code-cm">// features/add-to-cart/ui/AddToCartButton.tsx</span>
+<span class="code-kw">import</span> { <span class="code-val">Button</span> } <span class="code-kw">from</span> <span class="code-str">'shared/ui'</span>;       <span class="code-cm">// OK: shared is below</span>
+<span class="code-kw">import</span> { <span class="code-val">Product</span> } <span class="code-kw">from</span> <span class="code-str">'entities/product'</span>; <span class="code-cm">// OK: entities is below</span>
+<span class="code-cm">// import { Header } from 'widgets/header'; // FORBIDDEN</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pros/Cons -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9878;&#65039;</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">&#10003; Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Clear dependency rules prevent circular imports</li>
+            <li>Feature isolation — changes stay contained</li>
+            <li>Domain-driven organization mirrors business logic</li>
+            <li>Scales well for large teams with clear ownership</li>
+            <li>Public API per slice keeps internals private</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">&#10007; Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>High learning curve — six layers and strict rules</li>
+            <li>Verbose file structure for even simple features</li>
+            <li>Layer boundaries can be debatable in practice</li>
+            <li>Overkill for small apps with few features</li>
+            <li>Relatively new methodology — smaller community</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Medium-to-large frontend applications with well-defined features and multiple developers. Especially effective when teams own distinct feature slices and need strict dependency boundaries.</p>
+      </div>
+    </section>
+
+    <!-- Code -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128221;</span>Implementation</h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-structure')">Folder Structure</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-rules')">Import Rules</button>
+        </div>
+        <pre class="code-block" id="code-structure"><code><span class="code-cm">/* Full project structure */</span>
+src/
+  <span class="code-sel">app/</span>                <span class="code-cm">/* Providers, routing, global styles */</span>
+    providers.ts
+    router.ts
+    global.css
+
+  <span class="code-sel">pages/</span>              <span class="code-cm">/* Route-level compositions */</span>
+    home/
+      ui/  model/  index.ts
+    product/
+      ui/  model/  index.ts
+
+  <span class="code-sel">widgets/</span>            <span class="code-cm">/* Composite UI blocks */</span>
+    header/
+      ui/  model/  index.ts
+    product-card/
+      ui/  index.ts
+
+  <span class="code-sel">features/</span>           <span class="code-cm">/* User actions */</span>
+    add-to-cart/
+      ui/  model/  api/  index.ts
+    toggle-theme/
+      ui/  model/  index.ts
+
+  <span class="code-sel">entities/</span>           <span class="code-cm">/* Business objects */</span>
+    user/
+      ui/  model/  api/  index.ts
+    product/
+      ui/  model/  api/  index.ts
+
+  <span class="code-sel">shared/</span>             <span class="code-cm">/* Reusable foundation */</span>
+    ui/       <span class="code-cm">/* Button, Input, Modal */</span>
+    api/      <span class="code-cm">/* HTTP client, interceptors */</span>
+    lib/      <span class="code-cm">/* Helpers, formatters */</span>
+    config/   <span class="code-cm">/* Environment, constants */</span></code></pre>
+        <pre class="code-block" id="code-rules" hidden><code><span class="code-cm">/* Dependency rules — enforced by convention or linter */</span>
+
+<span class="code-cm">/* Layer imports: ONLY downward */</span>
+<span class="code-sel">app</span>      &rarr; pages, widgets, features, entities, shared
+<span class="code-sel">pages</span>    &rarr; widgets, features, entities, shared
+<span class="code-sel">widgets</span>  &rarr; features, entities, shared
+<span class="code-sel">features</span> &rarr; entities, shared
+<span class="code-sel">entities</span> &rarr; shared
+<span class="code-sel">shared</span>   &rarr; <span class="code-cm">(nothing — the foundation)</span>
+
+<span class="code-cm">/* Within a layer: slices cannot import each other */</span>
+features/add-to-cart  <span class="code-cm">&#10007;</span>  features/toggle-theme
+entities/user         <span class="code-cm">&#10007;</span>  entities/product
+
+<span class="code-cm">/* Public API: every slice exposes index.ts */</span>
+<span class="code-kw">import</span> { <span class="code-val">Product</span> } <span class="code-kw">from</span> <span class="code-str">'entities/product'</span>;     <span class="code-cm">// OK</span>
+<span class="code-kw">import</span> { <span class="code-val">x</span> } <span class="code-kw">from</span> <span class="code-str">'entities/product/model/store'</span>; <span class="code-cm">// Forbidden</span></code></pre>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../7-1-sass/" class="method-nav__link">
+        <span class="method-nav__label">&larr; Previous</span>
+        <span class="method-nav__name">7-1 SASS Pattern</span>
+      </a>
+      <a href="../component-driven/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">Next &rarr;</span>
+        <span class="method-nav__name">Component-Driven</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer"><p>Design System Methodologies — A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) { t.classList.remove('code-tab--active'); });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) { b.hidden = b.id !== targetId; });
+    }
+  </script>
+</body>
+</html>

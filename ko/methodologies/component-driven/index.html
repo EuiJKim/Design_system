@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Component-Driven Dev — 디자인 시스템 방법론</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #FF9800; --method-accent-rgb: 255, 152, 0; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 이동</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true"><div class="aurora__blob aurora__blob--1" style="background:var(--method-accent);"></div><div class="aurora__blob aurora__blob--2"></div><div class="aurora__blob aurora__blob--3"></div></div>
+  <nav class="nav"><a href="../../" class="nav__logo"><span class="nav__logo-icon" aria-hidden="true">DS</span><span>DS 방법론</span></a><div class="nav__actions"><div class="nav__lang-toggle"><span class="nav__lang-btn nav__lang-btn--active">KO</span><a href="../../../en/methodologies/component-driven/" class="nav__lang-btn" onclick="saveLang('en')">EN</a></div><button class="nav__theme-btn" onclick="toggleTheme()" aria-label="테마 전환">◐</button></div></nav>
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← 모든 방법론</a>
+      <div class="detail-hero__tags"><span class="detail-tag detail-tag--accent">컴포넌트</span></div>
+      <h1 class="detail-hero__title">Component-Driven Dev</h1>
+      <p class="detail-hero__subtitle">아래에서 위로 UI를 구축 — 모든 상태와 변형을 문서화된 스토리로 격리 개발합니다.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">기원</span><span class="detail-stat__value">Storybook / Chromatic</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">카테고리</span><span class="detail-stat__value">컴포넌트 워크플로우</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">복잡도</span><span class="detail-stat__value">낮음-보통</span></div>
+      </div>
+    </section>
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div class="layers-diagram" style="max-width:400px;">
+        <div class="layers-diagram__item" style="opacity:0.5;"><span class="layers-diagram__num">1</span><span class="layers-diagram__label">Atoms</span><span class="layers-diagram__desc">최소 단위 컴포넌트</span></div>
+        <div class="layers-diagram__item" style="opacity:0.7;"><span class="layers-diagram__num">2</span><span class="layers-diagram__label">Composites</span><span class="layers-diagram__desc">조합된 컴포넌트</span></div>
+        <div class="layers-diagram__item" style="opacity:0.85;"><span class="layers-diagram__num">3</span><span class="layers-diagram__label">Pages</span><span class="layers-diagram__desc">완성된 페이지</span></div>
+        <div class="layers-diagram__item"><span class="layers-diagram__num">4</span><span class="layers-diagram__label">Stories / Docs</span><span class="layers-diagram__desc">문서화 및 테스트</span></div>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>핵심 개념</h2>
+      <div class="detail-section__text">
+        <p>CDD는 가장 작은 컴포넌트부터 시작해 위로 올라가며 인터페이스를 구축합니다. 각 컴포넌트는 Storybook 같은 도구로 격리 개발되며, "스토리"를 통해 모든 상태(기본, 로딩, 에러, 빈 상태 등)를 문서화합니다.</p>
+        <p>이렇게 만들어진 살아있는 컴포넌트 라이브러리는 문서, 테스트 환경, 개발 도구의 역할을 동시에 합니다.</p>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>강점과 한계</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--pro">✓ 강점</h3><ul class="pros-cons__list"><li>살아있는 문서화</li><li>시각적 회귀 테스트</li><li>격리된 개발로 속도 향상</li><li>사이드 이펙트 방지</li><li>팀 협업에 탁월</li></ul></div>
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--con">✗ 한계</h3><ul class="pros-cons__list"><li>Storybook 설정 오버헤드</li><li>스토리 유지보수 부담</li><li>실제 사용과 괴리 가능</li><li>CSS 방법론이 아님</li><li>팀 전체 동의 필요</li></ul></div>
+      </div>
+      <div class="best-for"><h3 class="best-for__title">적합한 상황</h3><p class="best-for__text">컴포넌트 라이브러리 구축, 디자인 시스템 문서화, 시각적 QA가 필요한 팀에 적합합니다.</p></div>
+    </section>
+    <nav class="method-nav">
+      <a href="../feature-sliced/" class="method-nav__link"><span class="method-nav__label">← 이전</span><span class="method-nav__name">Feature-Sliced Design</span></a>
+      <a href="../utility-first/" class="method-nav__link method-nav__link--next"><span class="method-nav__label">다음 →</span><span class="method-nav__name">Utility-First CSS</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><p>디자인 시스템 방법론 — 13가지 접근법을 시각적으로 안내합니다.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+</body>
+</html>

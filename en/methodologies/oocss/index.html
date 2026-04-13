@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>OOCSS — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #2ECC71; --method-accent-rgb: 46, 204, 113; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS Methods</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/oocss/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">&#9684;</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">&larr; All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">CSS Architecture</span>
+        <span class="detail-tag">2009</span>
+      </div>
+      <h1 class="detail-hero__title">OOCSS</h1>
+      <p class="detail-hero__subtitle">Object-Oriented CSS &mdash; separate structure from skin, container from content. Treat CSS as reusable objects.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Author</span><span class="detail-stat__value">Nicole Sullivan</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Year</span><span class="detail-stat__value">2009</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">CSS Architecture</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">Moderate</span></div>
+      </div>
+    </section>
+
+    <!-- Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; justify-content: center;">
+        <!-- Structure -->
+        <div style="border: 3px solid var(--method-accent); border-radius: 16px; padding: 24px; min-width: 220px; flex: 1; max-width: 320px;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Structure</div>
+          <code style="font-size: 14px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 12px;">Layout Properties</code>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="border: 2px dashed rgba(46,204,113,0.5); border-radius: 8px; padding: 10px;">
+              <code style="font-size: 13px; color: var(--muted);">width, height</code>
+            </div>
+            <div style="border: 2px dashed rgba(46,204,113,0.5); border-radius: 8px; padding: 10px;">
+              <code style="font-size: 13px; color: var(--muted);">margin, padding</code>
+            </div>
+          </div>
+        </div>
+        <!-- Skin -->
+        <div style="border: 3px solid rgba(46,204,113,0.4); border-radius: 16px; padding: 24px; min-width: 220px; flex: 1; max-width: 320px; background: rgba(46,204,113,0.04);">
+          <div style="font-size: 12px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Skin</div>
+          <code style="font-size: 14px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 12px;">Visual Properties</code>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="border: 2px dashed rgba(46,204,113,0.5); border-radius: 8px; padding: 10px;">
+              <code style="font-size: 13px; color: var(--muted);">colors, borders</code>
+            </div>
+            <div style="border: 2px dashed rgba(46,204,113,0.5); border-radius: 8px; padding: 10px;">
+              <code style="font-size: 13px; color: var(--muted);">shadows, fonts</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128161;</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p>OOCSS (Object-Oriented CSS) applies OOP principles to stylesheet design. Created by Nicole Sullivan while working on Yahoo's massive codebase, it introduced two fundamental rules that dramatically reduce CSS duplication.</p>
+        <p><strong>Rule 1: Separate structure from skin.</strong> Layout properties (width, height, margin, padding) are separated from visual properties (colors, borders, shadows, fonts). A <code>.btn</code> defines the structural skeleton, while <code>.btn-primary</code> or <code>.btn-danger</code> layer on the visual skin. This lets you mix and match structures with skins freely.</p>
+        <p><strong>Rule 2: Separate container from content.</strong> Objects should look the same regardless of where you place them. Instead of <code>.sidebar h3 { ... }</code> (which ties styles to location), you create a reusable class like <code>.heading-medium</code> that works anywhere. No element should depend on its parent container for styling.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9889;</span>Live Demo</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>The Media Object &mdash; Classic OOCSS Pattern</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">Toggle Source</button>
+        </div>
+        <div class="live-demo__preview">
+          <style>
+            /* Structure (object) */
+            .demo-media { display: flex; gap: 16px; padding: 16px; border-radius: 12px; max-width: 380px; }
+            .demo-media__img { width: 64px; height: 64px; border-radius: 10px; flex-shrink: 0; }
+            .demo-media__body { flex: 1; }
+            .demo-media__title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+            .demo-media__text { font-size: 13px; color: var(--muted); }
+            /* Skin A */
+            .demo-skin-a { background: var(--bg-elevated); border: 1px solid var(--line); }
+            .demo-skin-a .demo-media__img { background: linear-gradient(135deg, rgba(46,204,113,0.3), rgba(46,204,113,0.08)); }
+            /* Skin B */
+            .demo-skin-b { background: rgba(46,204,113,0.06); border: 2px solid var(--method-accent); }
+            .demo-skin-b .demo-media__img { background: linear-gradient(135deg, rgba(46,204,113,0.6), rgba(46,204,113,0.2)); }
+          </style>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+              <p style="font-size: 11px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.1em;">Same Structure + Skin A</p>
+              <div class="demo-media demo-skin-a">
+                <div class="demo-media__img"></div>
+                <div class="demo-media__body">
+                  <h3 class="demo-media__title">Default Media Object</h3>
+                  <p class="demo-media__text">Same structure, different visual skin applied via a separate class.</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p style="font-size: 11px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.1em;">Same Structure + Skin B</p>
+              <div class="demo-media demo-skin-b">
+                <div class="demo-media__img"></div>
+                <div class="demo-media__body">
+                  <h3 class="demo-media__title">Featured Media Object</h3>
+                  <p class="demo-media__text">Identical structure, completely different appearance. That's OOCSS.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">/* Structure (reusable object) */</span>
+<span class="code-sel">.media</span>       { <span class="code-kw">display</span>: <span class="code-val">flex</span>; <span class="code-kw">gap</span>: <span class="code-val">16px</span>; <span class="code-kw">padding</span>: <span class="code-val">16px</span>; }
+<span class="code-sel">.media__img</span>  { <span class="code-kw">width</span>: <span class="code-val">64px</span>; <span class="code-kw">height</span>: <span class="code-val">64px</span>; }
+<span class="code-sel">.media__body</span> { <span class="code-kw">flex</span>: <span class="code-val">1</span>; }
+
+<span class="code-cm">/* Skin A — subtle */</span>
+<span class="code-sel">.skin-default</span> { <span class="code-kw">background</span>: <span class="code-val">#fff</span>; <span class="code-kw">border</span>: <span class="code-val">1px solid #eee</span>; }
+
+<span class="code-cm">/* Skin B — featured */</span>
+<span class="code-sel">.skin-featured</span> { <span class="code-kw">background</span>: <span class="code-val">#f0faf4</span>; <span class="code-kw">border</span>: <span class="code-val">2px solid #2ECC71</span>; }
+
+<span class="code-cm">/* Usage: combine structure + skin */</span>
+<span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"media skin-default"</span><span class="code-tag">&gt;</span>...<span class="code-tag">&lt;/div&gt;</span>
+<span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"media skin-featured"</span><span class="code-tag">&gt;</span>...<span class="code-tag">&lt;/div&gt;</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pros/Cons -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#9878;&#65039;</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">&#10003; Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Reduces CSS duplication through reusable objects</li>
+            <li>Smaller file sizes and better performance</li>
+            <li>Encourages reusability across components</li>
+            <li>Framework-agnostic — works with any stack</li>
+            <li>Great for performance-critical applications</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">&#10007; Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>Requires discipline to maintain structure/skin separation</li>
+            <li>Can lead to "class soup" in HTML markup</li>
+            <li>Naming conventions are not specified by the methodology</li>
+            <li>Hard to enforce consistently across teams</li>
+            <li>Can create tight coupling between HTML and CSS classes</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Performance-critical sites and teams wanting minimal CSS output. Ideal when CSS file size matters (high-traffic sites, mobile-first projects) and when components need to be reused with many visual variations.</p>
+      </div>
+    </section>
+
+    <!-- Code -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">&#128221;</span>Implementation</h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-media')">Media Object</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-separation')">Structure / Skin</button>
+        </div>
+        <pre class="code-block" id="code-media"><code><span class="code-cm">/* The Media Object — the most famous OOCSS pattern */</span>
+
+<span class="code-sel">.media</span> {
+  <span class="code-kw">display</span>: <span class="code-val">flex</span>;
+  <span class="code-kw">gap</span>: <span class="code-val">16px</span>;
+  <span class="code-kw">align-items</span>: <span class="code-val">flex-start</span>;
+}
+
+<span class="code-sel">.media__img</span> {
+  <span class="code-kw">width</span>: <span class="code-val">64px</span>;
+  <span class="code-kw">height</span>: <span class="code-val">64px</span>;
+  <span class="code-kw">flex-shrink</span>: <span class="code-val">0</span>;
+}
+
+<span class="code-sel">.media__body</span> {
+  <span class="code-kw">flex</span>: <span class="code-val">1</span>;
+}
+
+<span class="code-cm">/* Reuse everywhere — comment, tweet, notification */</span>
+<span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"media"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;img</span> <span class="code-attr">class</span>=<span class="code-str">"media__img"</span> <span class="code-attr">src</span>=<span class="code-str">"avatar.jpg"</span><span class="code-tag"> /&gt;</span>
+  <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-str">"media__body"</span><span class="code-tag">&gt;</span>
+    <span class="code-tag">&lt;h3&gt;</span>Username<span class="code-tag">&lt;/h3&gt;</span>
+    <span class="code-tag">&lt;p&gt;</span>Comment text goes here...<span class="code-tag">&lt;/p&gt;</span>
+  <span class="code-tag">&lt;/div&gt;</span>
+<span class="code-tag">&lt;/div&gt;</span></code></pre>
+        <pre class="code-block" id="code-separation" hidden><code><span class="code-cm">/* STRUCTURE — layout only, no visual styles */</span>
+<span class="code-sel">.btn</span> {
+  <span class="code-kw">display</span>: <span class="code-val">inline-flex</span>;
+  <span class="code-kw">align-items</span>: <span class="code-val">center</span>;
+  <span class="code-kw">padding</span>: <span class="code-val">8px 20px</span>;
+  <span class="code-kw">border-radius</span>: <span class="code-val">6px</span>;
+  <span class="code-kw">font-size</span>: <span class="code-val">14px</span>;
+}
+
+<span class="code-cm">/* SKIN — visual only, no layout */</span>
+<span class="code-sel">.btn-primary</span> {
+  <span class="code-kw">background</span>: <span class="code-val">#2ECC71</span>;
+  <span class="code-kw">color</span>: <span class="code-val">#fff</span>;
+  <span class="code-kw">border</span>: <span class="code-val">none</span>;
+  <span class="code-kw">box-shadow</span>: <span class="code-val">0 2px 8px rgba(46,204,113,0.3)</span>;
+}
+
+<span class="code-sel">.btn-danger</span> {
+  <span class="code-kw">background</span>: <span class="code-val">#E74C3C</span>;
+  <span class="code-kw">color</span>: <span class="code-val">#fff</span>;
+  <span class="code-kw">border</span>: <span class="code-val">none</span>;
+  <span class="code-kw">box-shadow</span>: <span class="code-val">0 2px 8px rgba(231,76,60,0.3)</span>;
+}
+
+<span class="code-cm">/* Combine: structure + skin */</span>
+<span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"btn btn-primary"</span><span class="code-tag">&gt;</span>Save<span class="code-tag">&lt;/button&gt;</span>
+<span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"btn btn-danger"</span><span class="code-tag">&gt;</span>Delete<span class="code-tag">&lt;/button&gt;</span></code></pre>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../bem/" class="method-nav__link">
+        <span class="method-nav__label">&larr; Previous</span>
+        <span class="method-nav__name">BEM</span>
+      </a>
+      <a href="../smacss/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">Next &rarr;</span>
+        <span class="method-nav__name">SMACSS</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer"><p>Design System Methodologies &mdash; A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) { t.classList.remove('code-tab--active'); });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) { b.hidden = b.id !== targetId; });
+    }
+  </script>
+</body>
+</html>

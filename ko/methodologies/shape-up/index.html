@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Shape Up — 디자인 시스템 방법론</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #F59E0B; --method-accent-rgb: 245, 158, 11; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">본문으로 이동</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true"><div class="aurora__blob aurora__blob--1" style="background:var(--method-accent);"></div><div class="aurora__blob aurora__blob--2"></div><div class="aurora__blob aurora__blob--3"></div></div>
+  <nav class="nav"><a href="../../" class="nav__logo"><span class="nav__logo-icon" aria-hidden="true">DS</span><span>DS 방법론</span></a><div class="nav__actions"><div class="nav__lang-toggle"><span class="nav__lang-btn nav__lang-btn--active">KO</span><a href="../../../en/methodologies/shape-up/" class="nav__lang-btn" onclick="saveLang('en')">EN</a></div><button class="nav__theme-btn" onclick="toggleTheme()" aria-label="테마 전환">◐</button></div></nav>
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← 모든 방법론</a>
+      <div class="detail-hero__tags"><span class="detail-tag detail-tag--accent">프로세스</span><span class="detail-tag">2019</span></div>
+      <h1 class="detail-hero__title">Shape Up</h1>
+      <p class="detail-hero__subtitle">고정된 시간, 유동적 범위 — 구축 전에 컨셉을 형성하고, 구조화된 6주 사이클 안에서 완성합니다.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">저자</span><span class="detail-stat__value">Ryan Singer / Basecamp</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">연도</span><span class="detail-stat__value">2019</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">카테고리</span><span class="detail-stat__value">제품 프로세스</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">복잡도</span><span class="detail-stat__value">보통</span></div>
+      </div>
+    </section>
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div class="layers-diagram" style="max-width:460px;">
+        <div class="layers-diagram__item" style="opacity:0.6;"><span class="layers-diagram__num">1</span><span class="layers-diagram__label">Shape</span><span class="layers-diagram__desc">문제와 대략적 솔루션 정의</span></div>
+        <div class="layers-diagram__item" style="opacity:0.75;"><span class="layers-diagram__num">2</span><span class="layers-diagram__label">Bet</span><span class="layers-diagram__desc">어떤 피치를 구축할지 선택</span></div>
+        <div class="layers-diagram__item" style="opacity:0.9;"><span class="layers-diagram__num">3</span><span class="layers-diagram__label">Build</span><span class="layers-diagram__desc">6주, 팀 완전 자율</span></div>
+        <div class="layers-diagram__item"><span class="layers-diagram__num">4</span><span class="layers-diagram__label">Cool-down</span><span class="layers-diagram__desc">2주 — 버그 수정 & 탐색</span></div>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>핵심 개념</h2>
+      <div class="detail-section__text">
+        <p>Shape Up은 <strong>시간은 고정, 범위는 유동</strong>이라는 원칙 위에 세워진 Basecamp의 제품 개발 방법론입니다. 기능이 얼마나 걸릴지 추정하는 대신 시간(6주)을 고정하고 범위를 조정합니다.</p>
+        <p><strong>Shaping</strong> — 시니어가 문제 경계와 대략적 솔루션을 정의합니다. <strong>Betting</strong> — 리더십이 어떤 피치를 이번 사이클에 구축할지 결정합니다. <strong>Building</strong> — 소규모 팀이 6주간 완전한 자율성을 갖고 작업합니다. 데일리 스탠드업도, 스프린트도, 마이크로매니지먼트도 없습니다.</p>
+      </div>
+    </section>
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>강점과 한계</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--pro">✓ 강점</h3><ul class="pros-cons__list"><li>고정 사이클로 스코프 크리프 방지</li><li>명확한 책임 소재</li><li>스토리 포인트 대신 의미 있는 작업 단위</li><li>데일리 스탠드업이나 스프린트 불필요</li><li>팀에 진정한 자율성 부여</li></ul></div>
+        <div class="pros-cons__col"><h3 class="pros-cons__title pros-cons__title--con">✗ 한계</h3><ul class="pros-cons__list"><li>셰이핑 스킬 습득이 어려움</li><li>일부 조직에는 6주가 긴 주기</li><li>이해관계자에게 충분히 세밀하지 않을 수 있음</li><li>CSS/디자인 시스템 방법론이 아님</li><li>신뢰와 조직적 동의 필요</li></ul></div>
+      </div>
+      <div class="best-for"><h3 class="best-for__title">적합한 상황</h3><p class="best-for__text">마이크로매니지먼트 없이 구조화된 혁신 사이클을 원하는 제품 팀에 적합합니다.</p></div>
+    </section>
+    <nav class="method-nav">
+      <a href="../bpm-abem/" class="method-nav__link"><span class="method-nav__label">← 이전</span><span class="method-nav__name">BPM / ABEM</span></a>
+      <a href="../domain-driven/" class="method-nav__link method-nav__link--next"><span class="method-nav__label">다음 →</span><span class="method-nav__name">Domain-Driven Design</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><p>디자인 시스템 방법론 — 13가지 접근법을 시각적으로 안내합니다.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+</body>
+</html>

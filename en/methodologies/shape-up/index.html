@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>Shape Up — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #F59E0B; --method-accent-rgb: 245, 158, 11; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background:var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+  <nav class="nav">
+    <a href="../../" class="nav__logo"><span class="nav__logo-icon" aria-hidden="true">DS</span><span>DS Methods</span></a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/shape-up/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">Process</span>
+        <span class="detail-tag">2019</span>
+      </div>
+      <h1 class="detail-hero__title">Shape Up</h1>
+      <p class="detail-hero__subtitle">Fixed time, variable scope — shape concepts before building, then ship within structured 6-week cycles.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Author</span><span class="detail-stat__value">Ryan Singer / Basecamp</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Year</span><span class="detail-stat__value">2019</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">Product Process</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">Moderate</span></div>
+      </div>
+    </section>
+
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div class="layers-diagram" style="max-width:460px;">
+        <div class="layers-diagram__item" style="opacity:0.6;">
+          <span class="layers-diagram__num">1</span>
+          <span class="layers-diagram__label">Shape</span>
+          <span class="layers-diagram__desc">Define problem & rough solution</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity:0.75;">
+          <span class="layers-diagram__num">2</span>
+          <span class="layers-diagram__label">Bet</span>
+          <span class="layers-diagram__desc">Choose which pitches to build</span>
+        </div>
+        <div class="layers-diagram__item" style="opacity:0.9;">
+          <span class="layers-diagram__num">3</span>
+          <span class="layers-diagram__label">Build</span>
+          <span class="layers-diagram__desc">6 weeks, full team autonomy</span>
+        </div>
+        <div class="layers-diagram__item">
+          <span class="layers-diagram__num">4</span>
+          <span class="layers-diagram__label">Cool-down</span>
+          <span class="layers-diagram__desc">2 weeks for bugs & exploration</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p>Shape Up is Basecamp's product development methodology built on one key principle: <strong>time is fixed, scope is variable</strong>. Instead of estimating how long a feature will take (and invariably being wrong), you fix the time (6 weeks) and adjust the scope to fit.</p>
+        <p>The process has three phases. <strong>Shaping</strong> happens before a cycle begins — senior people define the problem boundary, sketch a rough solution (not a spec), and identify risks. <strong>Betting</strong> is where leadership decides which shaped pitches get built this cycle. <strong>Building</strong> gives a small team (1-2 designers + 1-2 programmers) full autonomy for 6 weeks. No daily standups, no sprints, no micromanagement.</p>
+        <p>Between cycles, a 2-week <strong>cool-down</strong> period allows teams to fix bugs, explore new ideas, and prepare pitches for the next betting table. This prevents burnout and creates space for innovation.</p>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚡</span>Live Demo — Shape Up Timeline</h2>
+      <div class="live-demo">
+        <div class="live-demo__header"><span>8-Week Cycle Visualization</span></div>
+        <div class="live-demo__preview">
+          <div style="display:flex;gap:4px;align-items:flex-end;height:120px;">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;">
+              <div style="font-size:10px;color:var(--muted);font-weight:600;">SHAPE</div>
+              <div style="width:100%;height:40px;background:rgba(245,158,11,0.2);border-radius:6px;border:1px solid rgba(245,158,11,0.3);"></div>
+            </div>
+            <div style="flex:3;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;">
+              <div style="font-size:10px;color:var(--method-accent);font-weight:700;">BUILD (6 weeks)</div>
+              <div style="width:100%;height:80px;background:rgba(245,158,11,0.3);border-radius:6px;border:2px solid var(--method-accent);"></div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;">
+              <div style="font-size:10px;color:var(--muted);font-weight:600;">COOL</div>
+              <div style="width:100%;height:30px;background:rgba(245,158,11,0.1);border-radius:6px;border:1px dashed rgba(245,158,11,0.3);"></div>
+            </div>
+          </div>
+          <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:12px;">Fixed time → variable scope. If it doesn't fit, cut scope — never extend the deadline.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">✓ Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Prevents scope creep with fixed cycles</li>
+            <li>Clear accountability — shaped pitch = clear boundaries</li>
+            <li>Meaningful work chunks instead of story points</li>
+            <li>No daily standups or sprint ceremonies</li>
+            <li>Teams have real autonomy to solve problems</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">✗ Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>Shaping skill is hard to learn</li>
+            <li>6-week cycles feel long for some organizations</li>
+            <li>Not granular enough for some stakeholders</li>
+            <li>Not a CSS/design system methodology per se</li>
+            <li>Requires trust and organizational buy-in</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Product teams wanting structured innovation cycles without micromanagement. Works best with small, autonomous teams and clear product vision.</p>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../bpm-abem/" class="method-nav__link"><span class="method-nav__label">← Previous</span><span class="method-nav__name">BPM / ABEM</span></a>
+      <a href="../domain-driven/" class="method-nav__link method-nav__link--next"><span class="method-nav__label">Next →</span><span class="method-nav__name">Domain-Driven Design</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><p>Design System Methodologies — A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+</body>
+</html>

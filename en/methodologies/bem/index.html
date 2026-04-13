@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="view-transition" content="same-origin" />
+  <title>BEM — Design System Methodologies</title>
+  <script>if(localStorage.getItem('ds-theme')==='light')document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="../../../assets/global.css" />
+  <link rel="stylesheet" href="../../../assets/diagrams.css" />
+  <link rel="stylesheet" href="../../../assets/detail.css" />
+  <style>:root { --method-accent: #3498DB; --method-accent-rgb: 52, 152, 219; }</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1" style="background: var(--method-accent);"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="../../" class="nav__logo">
+      <span class="nav__logo-icon" aria-hidden="true">DS</span>
+      <span>DS Methods</span>
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang-toggle">
+        <a href="../../../ko/methodologies/bem/" class="nav__lang-btn" onclick="saveLang('ko')">KO</a>
+        <span class="nav__lang-btn nav__lang-btn--active">EN</span>
+      </div>
+      <button class="nav__theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+    </div>
+  </nav>
+
+  <main id="main" class="page-wrap page-wrap--narrow">
+    <section class="detail-hero">
+      <a href="../../" class="detail-hero__back">← All Methodologies</a>
+      <div class="detail-hero__tags">
+        <span class="detail-tag detail-tag--accent">CSS Architecture</span>
+        <span class="detail-tag">2009</span>
+      </div>
+      <h1 class="detail-hero__title">BEM</h1>
+      <p class="detail-hero__subtitle">Block, Element, Modifier — a strict CSS naming convention that makes stylesheets predictable and maintainable at any scale.</p>
+      <div class="detail-hero__stats">
+        <div class="detail-stat"><span class="detail-stat__label">Author</span><span class="detail-stat__value">Yandex</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Year</span><span class="detail-stat__value">2009</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Category</span><span class="detail-stat__value">CSS Naming</span></div>
+        <div class="detail-stat"><span class="detail-stat__label">Complexity</span><span class="detail-stat__value">Low</span></div>
+      </div>
+    </section>
+
+    <!-- Diagram -->
+    <section class="detail-diagram">
+      <div class="detail-diagram__bg"></div>
+      <div style="display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; justify-content: center;">
+        <!-- Block -->
+        <div style="border: 3px solid var(--method-accent); border-radius: 16px; padding: 20px; min-width: 180px;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Block</div>
+          <code style="font-size: 16px; font-weight: 700; color: var(--ink);">.card</code>
+          <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="border: 2px dashed rgba(52,152,219,0.5); border-radius: 8px; padding: 10px;">
+              <div style="font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">Element</div>
+              <code style="font-size: 13px;">.card<span style="color: var(--method-accent); font-weight: 700;">__title</span></code>
+            </div>
+            <div style="border: 2px dashed rgba(52,152,219,0.5); border-radius: 8px; padding: 10px;">
+              <div style="font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">Element</div>
+              <code style="font-size: 13px;">.card<span style="color: var(--method-accent); font-weight: 700;">__image</span></code>
+            </div>
+          </div>
+        </div>
+        <!-- Modifier -->
+        <div style="border: 3px solid rgba(52,152,219,0.4); border-radius: 16px; padding: 20px; min-width: 180px; background: rgba(52,152,219,0.04);">
+          <div style="font-size: 12px; font-weight: 700; color: var(--method-accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Modifier</div>
+          <code style="font-size: 16px; font-weight: 700; color: var(--ink);">.card<span style="color: var(--method-accent);">--featured</span></code>
+          <div style="margin-top: 12px; font-size: 12px; color: var(--muted);">Variation of the block with different styling</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Concept -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">💡</span>Core Concept</h2>
+      <div class="detail-section__text">
+        <p>BEM (Block, Element, Modifier) is a naming methodology developed at Yandex that gives CSS classes a transparent, informative structure. Every class name tells you exactly what it does and how it relates to other components.</p>
+        <p>A <strong>Block</strong> is a standalone entity — meaningful on its own (<code>.card</code>, <code>.menu</code>, <code>.btn</code>). An <strong>Element</strong> is a part of a block that has no standalone meaning — it's semantically tied to its block (<code>.card__title</code>, <code>.menu__item</code>). A <strong>Modifier</strong> is a flag that changes the appearance or behavior of a block or element (<code>.card--featured</code>, <code>.btn--disabled</code>).</p>
+        <p>The key insight is that BEM enforces flat selectors — no nesting, no combinators, no specificity wars. Every element gets a single, unique class name. This makes CSS maintenance predictable regardless of project size.</p>
+      </div>
+    </section>
+
+    <!-- Live Demo -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚡</span>Live Demo</h2>
+      <div class="live-demo">
+        <div class="live-demo__header">
+          <span>BEM Naming in Action</span>
+          <button class="live-demo__toggle" onclick="this.closest('.live-demo').querySelector('.live-demo__source').toggleAttribute('hidden')">Toggle Source</button>
+        </div>
+        <div class="live-demo__preview">
+          <style>
+            .demo-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; max-width: 280px; background: var(--bg-elevated); }
+            .demo-card__image { height: 100px; background: linear-gradient(135deg, rgba(52,152,219,0.3), rgba(52,152,219,0.05)); }
+            .demo-card__body { padding: 16px; }
+            .demo-card__title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+            .demo-card__text { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+            .demo-card__action { padding: 8px 16px; background: var(--method-accent); color: #fff; border: none; border-radius: 6px; font-size: 13px; cursor: pointer; }
+            .demo-card--featured { border-color: var(--method-accent); box-shadow: 0 4px 16px rgba(52,152,219,0.2); }
+            .demo-card--featured .demo-card__image { background: linear-gradient(135deg, rgba(52,152,219,0.5), rgba(52,152,219,0.15)); }
+          </style>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <p style="font-size: 11px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.1em;">Default Block</p>
+              <div class="demo-card">
+                <div class="demo-card__image"></div>
+                <div class="demo-card__body">
+                  <h3 class="demo-card__title">Card Title</h3>
+                  <p class="demo-card__text">Regular card element.</p>
+                  <button class="demo-card__action">Action</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p style="font-size: 11px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.1em;">With Modifier</p>
+              <div class="demo-card demo-card--featured">
+                <div class="demo-card__image"></div>
+                <div class="demo-card__body">
+                  <h3 class="demo-card__title">Featured Card</h3>
+                  <p class="demo-card__text">Using --featured modifier.</p>
+                  <button class="demo-card__action">Action</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="live-demo__source" hidden>
+<pre><code><span class="code-cm">/* Block */</span>
+<span class="code-sel">.card</span> { <span class="code-kw">border</span>: <span class="code-val">1px solid #ddd</span>; <span class="code-kw">border-radius</span>: <span class="code-val">12px</span>; }
+
+<span class="code-cm">/* Elements */</span>
+<span class="code-sel">.card__image</span> { <span class="code-kw">height</span>: <span class="code-val">100px</span>; }
+<span class="code-sel">.card__title</span> { <span class="code-kw">font-weight</span>: <span class="code-val">700</span>; }
+<span class="code-sel">.card__text</span>  { <span class="code-kw">color</span>: <span class="code-val">#666</span>; }
+
+<span class="code-cm">/* Modifier */</span>
+<span class="code-sel">.card--featured</span> {
+  <span class="code-kw">border-color</span>: <span class="code-val">#3498DB</span>;
+  <span class="code-kw">box-shadow</span>: <span class="code-val">0 4px 16px rgba(52,152,219,0.2)</span>;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pros/Cons -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">⚖️</span>Strengths & Limitations</h2>
+      <div class="pros-cons">
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--pro">✓ Strengths</h3>
+          <ul class="pros-cons__list">
+            <li>Eliminates CSS specificity conflicts — flat selectors only</li>
+            <li>Self-documenting: class names tell you the structure</li>
+            <li>Easy to learn, low barrier to adoption</li>
+            <li>Works with any framework or vanilla CSS</li>
+            <li>Makes code reviews faster — structure is visible in class names</li>
+          </ul>
+        </div>
+        <div class="pros-cons__col">
+          <h3 class="pros-cons__title pros-cons__title--con">✗ Limitations</h3>
+          <ul class="pros-cons__list">
+            <li>Class names can become long and verbose</li>
+            <li>Doesn't address file organization or architecture</li>
+            <li>Modifier chains can bloat HTML markup</li>
+            <li>Grandchild elements create awkward naming (.block__el__subel is wrong)</li>
+            <li>Can feel rigid for small, informal projects</li>
+          </ul>
+        </div>
+      </div>
+      <div class="best-for">
+        <h3 class="best-for__title">Best For</h3>
+        <p class="best-for__text">Large teams working on shared codebases where CSS conflicts are a real problem. Excellent as a naming layer combined with other methodologies (Atomic Design for structure + BEM for naming).</p>
+      </div>
+    </section>
+
+    <!-- Code -->
+    <section class="detail-section">
+      <h2 class="detail-section__title"><span class="detail-section__title-icon">📝</span>Implementation</h2>
+      <div class="code-section">
+        <div class="code-tabs">
+          <button class="code-tab code-tab--active" onclick="switchTab(this, 'code-naming')">Naming Rules</button>
+          <button class="code-tab" onclick="switchTab(this, 'code-example')">Full Example</button>
+        </div>
+        <pre class="code-block" id="code-naming"><code><span class="code-cm">/* ✅ Correct BEM */</span>
+<span class="code-sel">.header</span>              <span class="code-cm">/* Block */</span>
+<span class="code-sel">.header__logo</span>        <span class="code-cm">/* Element */</span>
+<span class="code-sel">.header__nav</span>         <span class="code-cm">/* Element */</span>
+<span class="code-sel">.header--sticky</span>      <span class="code-cm">/* Modifier */</span>
+
+<span class="code-cm">/* ❌ Wrong — never nest elements */</span>
+<span class="code-sel">.header__nav__item</span>   <span class="code-cm">/* Wrong! */</span>
+<span class="code-sel">.nav__item</span>           <span class="code-cm">/* Create a new block instead */</span>
+
+<span class="code-cm">/* ❌ Wrong — no chained selectors */</span>
+<span class="code-sel">.header .logo</span>        <span class="code-cm">/* Wrong! Creates specificity */</span>
+<span class="code-sel">.header__logo</span>        <span class="code-cm">/* Use flat class instead */</span></code></pre>
+        <pre class="code-block" id="code-example" hidden><code><span class="code-tag">&lt;nav</span> <span class="code-attr">class</span>=<span class="code-str">"nav"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;a</span> <span class="code-attr">class</span>=<span class="code-str">"nav__logo"</span><span class="code-tag">&gt;</span>Brand<span class="code-tag">&lt;/a&gt;</span>
+  <span class="code-tag">&lt;ul</span> <span class="code-attr">class</span>=<span class="code-str">"nav__list"</span><span class="code-tag">&gt;</span>
+    <span class="code-tag">&lt;li</span> <span class="code-attr">class</span>=<span class="code-str">"nav__item"</span><span class="code-tag">&gt;</span>Home<span class="code-tag">&lt;/li&gt;</span>
+    <span class="code-tag">&lt;li</span> <span class="code-attr">class</span>=<span class="code-str">"nav__item nav__item--active"</span><span class="code-tag">&gt;</span>About<span class="code-tag">&lt;/li&gt;</span>
+    <span class="code-tag">&lt;li</span> <span class="code-attr">class</span>=<span class="code-str">"nav__item"</span><span class="code-tag">&gt;</span>Contact<span class="code-tag">&lt;/li&gt;</span>
+  <span class="code-tag">&lt;/ul&gt;</span>
+  <span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-str">"nav__toggle"</span><span class="code-tag">&gt;</span>Menu<span class="code-tag">&lt;/button&gt;</span>
+<span class="code-tag">&lt;/nav&gt;</span>
+
+<span class="code-sel">.nav</span>              { <span class="code-kw">display</span>: <span class="code-val">flex</span>; <span class="code-kw">align-items</span>: <span class="code-val">center</span>; }
+<span class="code-sel">.nav__logo</span>        { <span class="code-kw">font-weight</span>: <span class="code-val">700</span>; }
+<span class="code-sel">.nav__list</span>        { <span class="code-kw">display</span>: <span class="code-val">flex</span>; <span class="code-kw">gap</span>: <span class="code-val">16px</span>; }
+<span class="code-sel">.nav__item</span>        { <span class="code-kw">color</span>: <span class="code-val">#666</span>; }
+<span class="code-sel">.nav__item--active</span> { <span class="code-kw">color</span>: <span class="code-val">#3498DB</span>; <span class="code-kw">font-weight</span>: <span class="code-val">600</span>; }
+<span class="code-sel">.nav__toggle</span>      { <span class="code-kw">display</span>: <span class="code-val">none</span>; }</code></pre>
+      </div>
+    </section>
+
+    <nav class="method-nav">
+      <a href="../atomic-design/" class="method-nav__link">
+        <span class="method-nav__label">← Previous</span>
+        <span class="method-nav__name">Atomic Design</span>
+      </a>
+      <a href="../oocss/" class="method-nav__link method-nav__link--next">
+        <span class="method-nav__label">Next →</span>
+        <span class="method-nav__name">OOCSS</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer"><p>Design System Methodologies — A visual guide to 13 approaches.</p></footer>
+  <script src="../../../assets/i18n.js"></script>
+  <script>
+    function switchTab(btn, targetId) {
+      btn.closest('.code-section').querySelectorAll('.code-tab').forEach(function(t) { t.classList.remove('code-tab--active'); });
+      btn.classList.add('code-tab--active');
+      btn.closest('.code-section').querySelectorAll('.code-block').forEach(function(b) { b.hidden = b.id !== targetId; });
+    }
+  </script>
+</body>
+</html>
